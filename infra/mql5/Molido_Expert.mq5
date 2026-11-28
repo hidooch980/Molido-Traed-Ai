@@ -3,7 +3,7 @@
 //| Upgrade of Molido_Master: same safety, auto-detect, real block.  |
 //+------------------------------------------------------------------+
 #property copyright   "MolidoTrade AI"
-#property version     "2.41"
+#property version     "2.42"
 #property description "Molido Expert – AI Trading Power. Demo only; real accounts blocked."
 #define MOLIDO_EXPERT_UI
 #define MOLIDO_EA_NAME          "Molido_Expert"
@@ -20,7 +20,7 @@
 #define MOLIDO_DEFAULT_REHEARSAL true
 #define MOLIDO_USE_FIBO         false
 #define MOLIDO_REAL_SUPPORTED   false
-#define MOLIDO_EA_VERSION       "2.41"
+#define MOLIDO_EA_VERSION       "2.42"
 //--- Expert 2.30 safety (demo). These only tighten shared Risk Brain caps.
 input group "Expert 2.30 safety"
 input double ExpertMetalRiskPct         = 0.15;  // XAU/XAG risk % (never above the 0.5% hard cap)
@@ -67,6 +67,13 @@ input bool   ExpertTesterClockFix       = true;  // Strategy Tester only: derive
 input int    ExpertTesterGmtOffset      = 2;     // tester: broker server offset from GMT in winter
 input int    ExpertTesterDstMode        = 1;     // tester: 0 none, 1 US DST (+1h), 2 EU DST (+1h)
 input int    InpSP2LGapMode             = 0;     // 0 strict open gap (2.30), 1 three-bar micro gap
+input group "Expert 2.42 upgrades (default off)"
+input bool   ExpertUseSmartExits        = false; // BE at +1R, then ATR trailing
+input bool   ExpertUseVolRisk           = false; // scale lot down in high ATR percentile; never above current cap
+input double ExpertVolRiskLowPct        = 20.0;  // ATR% at/below this → full size
+input double ExpertVolRiskHighPct       = 80.0;  // ATR% at/above this → min factor
+input double ExpertVolRiskMinFactor     = 0.25;  // floor size factor in high vol
+input bool   ExpertUseSmcH1Trend        = false; // SMC entries need H1 EMA50/200 agreement
 //--- Dashboard size only. These do not change trading logic.
 enum ENUM_DASH_UI_SIZE
   {

@@ -488,9 +488,121 @@ bool ExpertQualityAllow(const string symbol, const string side, string &why)
    return(true);
   }
 
+//--- 2.42: ATR at a bar shift, with bounds checks (no array out of range).
+double ExpertAtrAt(const string symbol, const ENUM_TIMEFRAMES tf, const int period, const int shift)
+  {
+   if(period <= 0 || shift < 1)
+      return(0.0);
+   int bars = iBars(symbol, tf);
+   if(bars < shift + period + 2)
+      return(0.0);
+   double sum = 0.0;
+   for(int i = shift; i < shift + period; i++)
+     {
+      double h    = iHigh(symbol, tf, i);
+      double l    = iLow(symbol, tf, i);
+      double prev = iClose(symbol, tf, i + 1);
+      if(h <= 0.0 || l <= 0.0 || prev <= 0.0 || h < l)
+         return(0.0);
+      double tr = MathMax(h - l, MathMax(MathAbs(h - prev), MathAbs(l - prev)));
+      sum += tr;
+     }
+   return(sum / (double)period);
+  }
+
+double ExpertAtrPercentile(const string symbol, const ENUM_TIMEFRAMES tf)
+  {
+   const int period = 14;
+   const int lookback = 100;
+   double current = ExpertAtrAt(symbol, tf, period, 1);
+   if(current <= 0.0)
+      return(-1.0);
+   int bars = iBars(symbol, tf);
+   if(bars < period + 32)
+      return(-1.0);
+   int last = bars - period - 2;
+   if(last > lookback)
+      last = lookback;
+   if(last < 30)
+      return(-1.0);
+   int have = 0, below = 0;
+   for(int sh = 1; sh <= last; sh++)
+     {
+      double a = ExpertAtrAt(symbol, tf, period, sh);
+      if(a <= 0.0)
+         continue;
+      have++;
+      if(a <= current)
+         below++;
+     }
+   if(have < 30)
+      return(-1.0);
+   return(100.0 * (double)below / (double)have);
+  }
+
+//--- 2.42 vol risk: never increases size (factor <= 1). Fail-open if percentile missing.
+double ExpertVolSizeFactor(const string symbol)
+  {
+   if(!ExpertUseVolRisk)
+      return(1.0);
+   double pct = ExpertAtrPercentile(symbol, PERIOD_M15);
+   if(pct < 0.0)
+      return(1.0);
+   double lo = ExpertVolRiskLowPct;
+   double hi = ExpertVolRiskHighPct;
+   if(hi <= lo || lo < 0.0 || hi > 100.0)
+      return(1.0);
+   double minf = ExpertVolRiskMinFactor;
+   if(minf < 0.05)
+      minf = 0.05;
+   if(minf > 1.0)
+      minf = 1.0;
+   double f = 1.0;
+   if(pct <= lo)
+      f = 1.0;
+   else if(pct >= hi)
+      f = minf;
+   else
+      f = 1.0 + ((pct - lo) / (hi - lo)) * (minf - 1.0);
+   if(f > 1.0)
+      f = 1.0;
+   if(f < minf)
+      f = minf;
+   return(f);
+  }
+
+//--- 2.42: SMC-only H1 EMA confirmation (reuses ExpertTrendFast/Slow Ema; H1 only).
+bool ExpertSmcH1TrendOk(const string symbol, const string side, string &why)
+  {
+   if(!ExpertUseSmcH1Trend)
+      return(true);
+   int fast = (ExpertTrendFastEma > 1 ? ExpertTrendFastEma : 50);
+   int slow = (ExpertTrendSlowEma > fast ? ExpertTrendSlowEma : 200);
+   double h1f = DemoEma(symbol, PERIOD_H1, fast, 1);
+   double h1s = DemoEma(symbol, PERIOD_H1, slow, 1);
+   if(h1f <= 0.0 || h1s <= 0.0)
+     {
+      why = "missing H1 EMA trend";
+      return(false);
+     }
+   bool h1_up = (h1f > h1s);
+   bool want_buy = (side == "buy");
+   if(want_buy && !h1_up)
+     {
+      why = "SMC against H1 EMA" + IntegerToString(fast) + "/" + IntegerToString(slow);
+      return(false);
+     }
+   if(!want_buy && h1_up)
+     {
+      why = "SMC against H1 EMA" + IntegerToString(fast) + "/" + IntegerToString(slow);
+      return(false);
+     }
+   return(true);
+  }
+
 void ExpertManageExits()
   {
-   if(!ExpertUseBeAtR && !ExpertUseAtrTrail)
+   if(!ExpertUseSmartExits && !ExpertUseBeAtR && !ExpertUseAtrTrail)
       return;
    if(!DemoAccountOk())
       return;
@@ -545,7 +657,9 @@ void ExpertManageExits()
          continue;
       double min_dist = (stops > freeze ? stops : freeze) * point;
       double new_sl = sl;
-      if(ExpertUseBeAtR && ExpertBreakEvenR > 0.0 && r_now >= ExpertBreakEvenR)
+      bool do_be = (ExpertUseSmartExits || ExpertUseBeAtR);
+      double be_r = (ExpertBreakEvenR > 0.0 ? ExpertBreakEvenR : 1.0);
+      if(do_be && be_r > 0.0 && r_now >= be_r)
         {
          double be = open;
          if(is_buy)
@@ -559,7 +673,12 @@ void ExpertManageExits()
                new_sl = be;
            }
         }
-      if(ExpertUseAtrTrail && ExpertTrailStartR > 0.0 && r_now >= ExpertTrailStartR)
+      bool do_trail = (ExpertUseSmartExits || ExpertUseAtrTrail);
+      // Smart exits: trail starts once BE is reached (+1R). Existing AtrTrail-only stays at ExpertTrailStartR.
+      double trail_r = ExpertTrailStartR;
+      if(ExpertUseSmartExits)
+         trail_r = be_r;
+      if(do_trail && trail_r > 0.0 && r_now >= trail_r)
         {
          double atr = DemoAtr(symbol, PERIOD_M15, 14);
          double mult = (ExpertTrailAtrMult > 0.1 ? ExpertTrailAtrMult : 1.0);
@@ -609,12 +728,22 @@ void ExpertManageExits()
       new_sl = NormalizeDouble(new_sl, digits);
       if(new_sl <= 0.0)
          continue;
-      if(MathAbs(new_sl - sl) < point * 0.5)
+      if(NormalizeDouble(sl, digits) == new_sl)
+         continue;
+      if(MathAbs(new_sl - sl) < point)
+         continue;
+      if(is_buy && (new_sl >= price || (tp > 0.0 && new_sl >= tp)))
+         continue;
+      if(!is_buy && (new_sl <= price || (tp > 0.0 && new_sl <= tp)))
          continue;
       if(SmartAmendSl(symbol, ticket, new_sl, tp))
          Print("MolidoExpert 2.30: managed SL on ", symbol, " ticket ", ticket,
                " R=", DoubleToString(r_now, 2), " -> ", DoubleToString(new_sl, digits),
                " TP kept ", DoubleToString(tp, digits));
+      else
+         Print("MolidoExpert 2.42: SL amend skipped or rejected on ", symbol,
+               " ticket ", ticket, " sl=", DoubleToString(new_sl, digits),
+               " last error ", IntegerToString(GetLastError()));
      }
   }
 
@@ -854,6 +983,9 @@ bool ExpertInstanceOnInit()
          " trail@R=", (ExpertUseAtrTrail ? "on" : "off"),
          " SP2L=", (InpUseSP2LFilter ? "on" : "off"),
          " FVG=", (InpUseFVGFilter ? "on" : "off"),
+         " smartExits=", (ExpertUseSmartExits ? "on" : "off"),
+         " volRisk=", (ExpertUseVolRisk ? "on" : "off"),
+         " smcH1=", (ExpertUseSmcH1Trend ? "on" : "off"),
          " safe=", ExpertSafeModeText());
    return(true);
   }

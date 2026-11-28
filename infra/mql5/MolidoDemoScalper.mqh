@@ -1429,6 +1429,23 @@ ENUM_DEMO_VERDICT DemoReview(const string symbol, const string side,
       reasons = "safe mode reduced size to zero";
       return(DEMO_BLOCK);
      }
+#ifdef MOLIDO_EXPERT_UI
+   if(ExpertUseVolRisk)
+     {
+      double vf = ExpertVolSizeFactor(symbol);
+      if(vf < 1.0)
+        {
+         size_factor *= vf;
+         if(size_factor <= 0.0)
+           {
+            reasons = "vol risk reduced size to zero";
+            return(DEMO_BLOCK);
+           }
+         if(StringLen(reasons) == 0)
+            reasons = "vol risk x" + DoubleToString(vf, 2);
+        }
+     }
+#endif
    risk_pct = NormalizeDouble(DemoActiveRiskPct() * size_factor, 4);
    string ddwhy = "";
    if(ProfileNearDdBreach(risk_pct, ddwhy))
@@ -1731,8 +1748,8 @@ void DemoEvaluateSymbol(const string raw_name)
       return;
      }
 
-   string side, why;
-   double entry, sl, tp, spread, atr;
+   string side = "", why = "";
+   double entry = 0.0, sl = 0.0, tp = 0.0, spread = 0.0, atr = 0.0;
    bool got = false;
 #ifdef MOLIDO_EXPERT_UI
    //--- 2.31 additive: Smart Money and Rocket Hunter candidates (default off);
@@ -1755,6 +1772,12 @@ void DemoEvaluateSymbol(const string raw_name)
    if(!got && u_sc)
      { got = DemoSignal(symbol, side, entry, sl, tp, spread, atr, why); if(got) g_mx_last_strat = "scalper"; }
    //--- 3.0 decision layer / analysis modules (each defaults off); Risk Brain runs after
+   if(got && g_mx_last_strat == "smc" && !ExpertSmcH1TrendOk(symbol, side, why))
+     {
+      SmcSignalBlocked(symbol, side, why);
+      DemoLog(symbol, side, DEMO_BLOCK, why, 0, entry, sl, tp, spread, atr, 0, 0, 0);
+      return;
+     }
    if(got && !MdDecide(symbol, side, g_demo_syms, g_demo_n, why))
      {
       SmcSignalBlocked(symbol, side, why);
