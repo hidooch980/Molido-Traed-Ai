@@ -8,7 +8,7 @@
 #define MOLIDO_EXPERT_UI_MQH
 
 #include <Canvas/Canvas.mqh>
-#resource "Images\molido_avatar.bmp"
+#resource "Images/molido_avatar.bmp"
 
 #define EX_H    "MolidoEx_H"
 #define EX_L    "MolidoEx_L"
@@ -946,7 +946,7 @@ void ExCheck(const int x, const int y, const bool on, const bool impl)
    if(g_dc == NULL) return;
    int s = ExPx(7);
    color c = (!impl ? EX_MUTED : (on ? EX_GREEN : EX_LINE));
-   ExRound(x, y, x + s * 2, y + s * 2, 3, ExArgb(c, impl && on ? 200 : 100));
+   ExRound(x, y, x + s * 2, y + s * 2, 3, ExArgb(c, (uchar)(impl && on ? 200 : 100)));
    if(impl && on)
      {
       // simple tick
@@ -971,7 +971,7 @@ void ExBtn3D(const string id, const int ax, const int ay, const int w, const int
       ExGradV(ax + 1, ay + 1, ax + w - 1, ay + h - 1, c1, c2, 255, 255, r - 1);
    else
       ExGradV(ax + 1, ay + 1, ax + w - 1, ay + h - 1, c2, c1, 255, 255, r - 1);
-   g_dc.FillRectangle(ax + r, ay + 1, ax + w - r, ay + 2, ExArgb(EX_TEXT, press ? 20 : 70));
+   g_dc.FillRectangle(ax + r, ay + 1, ax + w - r, ay + 2, ExArgb(EX_TEXT, (uchar)(press ? 20 : 70)));
    int maxw = w - ExPx(8);
    if(maxw < 8) maxw = 8;
    int fs = (h >= ExPx(36) && w > ExPx(90) ? 11 : (h >= ExPx(26) ? 9 : 8));
@@ -1339,7 +1339,7 @@ void ExDrawHeader(const bool ready, const bool linked, const bool blocked, const
    for(int i = 0; i < 4; i++)
      {
       int bh = ExPx(4 + i * 3);
-      uint col = ExArgb(i < bars ? cc : EX_MUTED, i < bars ? 230 : 80);
+      uint col = ExArgb(i < bars ? cc : EX_MUTED, (uchar)(i < bars ? 230 : 80));
       g_cv_h.FillRectangle(bx + i * 4, sy - bh, bx + i * 4 + 3, sy, col);
      }
    string ts = TimeToString(TimeLocal(), TIME_DATE | TIME_SECONDS);
@@ -1477,7 +1477,7 @@ void ExDrawRight(const bool linked)
       int dy = cy + (int)MathRound(ring * MathSin(a));
       bool lit = (linked && i < on);
       color dc = (lit ? EX_GREEN : EX_LINE);
-      g_cv_r.FillCircle(dx, dy, 2, ExArgb(dc, lit ? 230 : 100));
+      g_cv_r.FillCircle(dx, dy, 2, ExArgb(dc, (uchar)(lit ? 230 : 100)));
      }
    string num = (linked ? IntegerToString(on) + " / " + IntegerToString(tot) : ExTr("dash"));
    ExFont("Segoe UI Bold", 16);
