@@ -716,6 +716,14 @@ void DemoManagePositions()
          continue;
       if(MathAbs(new_sl - sl) < point * 0.5)
          continue;
+#ifdef MOLIDO_EXPERT_UI
+      if(ExpertPriceInsideFreeze(is_buy, bid, ask, sl, tp, freeze * point))
+        {
+         Print("MolidoScalper: SL amend skipped on ", symbol,
+               " ticket ", ticket, " — price inside freeze level of current SL/TP");
+         continue;
+        }
+#endif
       if(SmartAmendSl(symbol, ticket, new_sl, tp))
          Print("MolidoScalper: managed SL on ", symbol, " ticket ", ticket,
                " -> ", DoubleToString(new_sl, digits));

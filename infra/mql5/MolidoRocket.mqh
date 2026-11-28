@@ -26,12 +26,162 @@ input int             InpRocketEntryMode    = 0;             // 0 market on brea
 input double          InpRocketRR           = 2.0;           // RT10 target in R
 
 bool     g_rt_rocket       = false;
-datetime g_rocket_last_bar = 0;
-//--- pending retest (mode 1)
+datetime g_rocket_last_bar = 0;   // last symbol evaluated (compat mirror)
+//--- pending retest (mode 1) — compat mirror of the last symbol
 string   g_rk_pend_side    = "";
 double   g_rk_pend_level   = 0.0;
 double   g_rk_pend_stop    = 0.0;
 datetime g_rk_pend_bar     = 0;
+
+//--- 2.43: per-symbol last-bar + pending (single-symbol path is equivalent).
+//--- Pending (and last bar) also persist in GlobalVariables so a restart
+//--- can resume a mode-1 retest instead of dropping or crossing symbols.
+string   g_rk_syms[];
+datetime g_rk_last[];
+string   g_rk_pside[];
+double   g_rk_plevel[];
+double   g_rk_pstop[];
+datetime g_rk_pbar[];
+datetime g_rk_skip_logged[];
+
+string RkGv(const string key, const string symbol)
+  {
+   string s = symbol;
+   StringReplace(s, " ", "_");
+   return("Molido.Rk." + key + "." + s);
+  }
+
+int RkSlot(const string symbol, const bool create)
+  {
+   int n = ArraySize(g_rk_syms);
+   for(int i = 0; i < n; i++)
+     {
+      if(g_rk_syms[i] == symbol)
+         return(i);
+     }
+   if(!create)
+      return(-1);
+   int m = n + 1;
+   ArrayResize(g_rk_syms, m);
+   ArrayResize(g_rk_last, m);
+   ArrayResize(g_rk_pside, m);
+   ArrayResize(g_rk_plevel, m);
+   ArrayResize(g_rk_pstop, m);
+   ArrayResize(g_rk_pbar, m);
+   ArrayResize(g_rk_skip_logged, m);
+   g_rk_syms[n] = symbol;
+   g_rk_last[n] = 0;
+   g_rk_pside[n] = "";
+   g_rk_plevel[n] = 0.0;
+   g_rk_pstop[n] = 0.0;
+   g_rk_pbar[n] = 0;
+   g_rk_skip_logged[n] = 0;
+   string gv_last = RkGv("Last", symbol);
+   if(GlobalVariableCheck(gv_last))
+      g_rk_last[n] = (datetime)GlobalVariableGet(gv_last);
+   string gv_side = RkGv("Side", symbol);
+   if(GlobalVariableCheck(gv_side))
+     {
+      double s = GlobalVariableGet(gv_side);
+      if(s > 0.5)
+         g_rk_pside[n] = "buy";
+      else if(s < -0.5)
+         g_rk_pside[n] = "sell";
+      g_rk_plevel[n] = GlobalVariableGet(RkGv("Level", symbol));
+      g_rk_pstop[n]  = GlobalVariableGet(RkGv("Stop", symbol));
+      g_rk_pbar[n]   = (datetime)GlobalVariableGet(RkGv("Bar", symbol));
+     }
+   return(n);
+  }
+
+void RkMirror(const int i)
+  {
+   if(i < 0)
+      return;
+   g_rocket_last_bar = g_rk_last[i];
+   g_rk_pend_side    = g_rk_pside[i];
+   g_rk_pend_level   = g_rk_plevel[i];
+   g_rk_pend_stop    = g_rk_pstop[i];
+   g_rk_pend_bar     = g_rk_pbar[i];
+  }
+
+datetime RkGetLast(const string symbol)
+  {
+   int i = RkSlot(symbol, true);
+   RkMirror(i);
+   return(g_rk_last[i]);
+  }
+
+void RkSetLast(const string symbol, const datetime t)
+  {
+   int i = RkSlot(symbol, true);
+   g_rk_last[i] = t;
+   GlobalVariableSet(RkGv("Last", symbol), (double)t);
+   RkMirror(i);
+  }
+
+void RkPersistPending(const int i)
+  {
+   if(i < 0)
+      return;
+   string symbol = g_rk_syms[i];
+   if(g_rk_pside[i] == "")
+     {
+      if(GlobalVariableCheck(RkGv("Side", symbol)))
+         GlobalVariableDel(RkGv("Side", symbol));
+      if(GlobalVariableCheck(RkGv("Level", symbol)))
+         GlobalVariableDel(RkGv("Level", symbol));
+      if(GlobalVariableCheck(RkGv("Stop", symbol)))
+         GlobalVariableDel(RkGv("Stop", symbol));
+      if(GlobalVariableCheck(RkGv("Bar", symbol)))
+         GlobalVariableDel(RkGv("Bar", symbol));
+      return;
+     }
+   double s = (g_rk_pside[i] == "buy" ? 1.0 : -1.0);
+   GlobalVariableSet(RkGv("Side", symbol), s);
+   GlobalVariableSet(RkGv("Level", symbol), g_rk_plevel[i]);
+   GlobalVariableSet(RkGv("Stop", symbol), g_rk_pstop[i]);
+   GlobalVariableSet(RkGv("Bar", symbol), (double)g_rk_pbar[i]);
+  }
+
+string RkPendSide(const string symbol)
+  {
+   int i = RkSlot(symbol, true);
+   RkMirror(i);
+   return(g_rk_pside[i]);
+  }
+
+void RkClearPending(const string symbol)
+  {
+   int i = RkSlot(symbol, true);
+   g_rk_pside[i] = "";
+   g_rk_plevel[i] = 0.0;
+   g_rk_pstop[i] = 0.0;
+   g_rk_pbar[i] = 0;
+   RkPersistPending(i);
+   RkMirror(i);
+  }
+
+void RkSetPending(const string symbol, const string side, const double level,
+                  const double stop, const datetime bar)
+  {
+   int i = RkSlot(symbol, true);
+   g_rk_pside[i] = side;
+   g_rk_plevel[i] = level;
+   g_rk_pstop[i] = stop;
+   g_rk_pbar[i] = bar;
+   RkPersistPending(i);
+   RkMirror(i);
+  }
+
+bool RkSkipLogOnce(const string symbol, const datetime bar)
+  {
+   int i = RkSlot(symbol, true);
+   if(g_rk_skip_logged[i] == bar)
+      return(false);
+   g_rk_skip_logged[i] = bar;
+   return(true);
+  }
 
 double RkEma(const MxBar &b[], const int end_inclusive, const int period)
   {
@@ -112,8 +262,14 @@ bool RocketSignal(const string symbol, string &side, double &entry, double &sl,
    int n = MxCopyClosed(symbol, tf, b, 400);
    if(n < 130) { why = "Rocket: fewer than 130 closed bars"; return(false); }
    int last = n - 1;
-   if(b[last].t == g_rocket_last_bar) { why = "Rocket: bar already evaluated"; return(false); }
-   g_rocket_last_bar = b[last].t;
+   if(b[last].t == RkGetLast(symbol))
+     {
+      why = "Rocket: bar already evaluated on " + symbol;
+      if(RkSkipLogOnce(symbol, b[last].t))
+         Print("MolidoRocket: ", why);
+      return(false);
+     }
+   RkSetLast(symbol, b[last].t);
    double a = MxAtr(b, last, 20);           // ATR20 of bars before the signal bar
    atr = a;
    if(a <= 0.0) { why = "Rocket: missing ATR"; return(false); }
@@ -126,19 +282,21 @@ bool RocketSignal(const string symbol, string &side, double &entry, double &sl,
    double stop = 0.0;
    string ev = "";
    //--- mode 1: a pending breakout waits up to 3 bars for a retest of the level
-   if(InpRocketEntryMode == 1 && g_rk_pend_side != "")
+   if(InpRocketEntryMode == 1 && RkPendSide(symbol) != "")
      {
+      int i_slot = RkSlot(symbol, true);
       int age = 0;
-      for(int i = last; i >= 0 && b[i].t > g_rk_pend_bar; i--) age++;
-      bool up = (g_rk_pend_side == "buy");
-      if(age > 3) g_rk_pend_side = "";
-      else if((up && b[last].l <= g_rk_pend_level && b[last].c > g_rk_pend_level) ||
-              (!up && b[last].h >= g_rk_pend_level && b[last].c < g_rk_pend_level))
+      for(int i = last; i >= 0 && b[i].t > g_rk_pbar[i_slot]; i--) age++;
+      bool up = (g_rk_pside[i_slot] == "buy");
+      if(age > 3)
+         RkClearPending(symbol);
+      else if((up && b[last].l <= g_rk_plevel[i_slot] && b[last].c > g_rk_plevel[i_slot]) ||
+              (!up && b[last].h >= g_rk_plevel[i_slot] && b[last].c < g_rk_plevel[i_slot]))
         {
-         dir = up ? 1 : -1; stop = g_rk_pend_stop; ev = " retest"; g_rk_pend_side = "";
+         dir = up ? 1 : -1; stop = g_rk_pstop[i_slot]; ev = " retest"; RkClearPending(symbol);
         }
-      else if((up && b[last].c < g_rk_pend_level - a) || (!up && b[last].c > g_rk_pend_level + a))
-         g_rk_pend_side = "";   // failed breakout
+      else if((up && b[last].c < g_rk_plevel[i_slot] - a) || (!up && b[last].c > g_rk_plevel[i_slot] + a))
+         RkClearPending(symbol);   // failed breakout
      }
 
    if(dir == 0)
@@ -180,10 +338,7 @@ bool RocketSignal(const string symbol, string &side, double &entry, double &sl,
       else      stop = (sw > 0.0 ? MathMax(sw, b[last].c + a) : b[last].c + 1.5 * a);
       if(InpRocketEntryMode == 1)
         {
-         g_rk_pend_side = (d > 0 ? "buy" : "sell");
-         g_rk_pend_level = (d > 0 ? top : bot);
-         g_rk_pend_stop = stop;
-         g_rk_pend_bar = b[last].t;
+         RkSetPending(symbol, (d > 0 ? "buy" : "sell"), (d > 0 ? top : bot), stop, b[last].t);
          why = "Rocket: breakout armed, waiting for retest" + ev;
          return(false);
         }

@@ -136,6 +136,138 @@ int ExpertGmtHour()
    return(g.hour);
   }
 
+//--- 2.43: CET/CEST offset from a GMT clock (EU DST: last Sunday of March 01:00
+//--- GMT to last Sunday of October 01:00 GMT).
+int ExpertCetOffsetSec(const datetime gmt)
+  {
+   MqlDateTime d;
+   TimeToStruct(gmt, d);
+   int last_mar = ExpertLastSundayMday(d.year, 3);
+   int last_oct = ExpertLastSundayMday(d.year, 10);
+   int nowk = ((d.mon * 100 + d.day) * 100 + d.hour);
+   int a = (3 * 100 + last_mar) * 100 + 1;
+   int b = (10 * 100 + last_oct) * 100 + 1;
+   if(nowk >= a && nowk < b)
+      return(7200);
+   return(3600);
+  }
+
+ENUM_EXPERT_DAY_TZ ExpertResolvedDayTz()
+  {
+   if(ExpertDayResetTz != EXPERT_DAY_TZ_AUTO)
+      return(ExpertDayResetTz);
+   if(ActiveProfile() == PROFILE_PROP_FTMO || RiskPreset == RISK_PRESET_FTMO)
+      return(EXPERT_DAY_TZ_CET);
+   return(EXPERT_DAY_TZ_SERVER);
+  }
+
+string ExpertDayTzName()
+  {
+   ENUM_EXPERT_DAY_TZ tz = ExpertResolvedDayTz();
+   if(tz == EXPERT_DAY_TZ_CET)
+      return("CET");
+   if(tz == EXPERT_DAY_TZ_GMT)
+      return("GMT");
+   return("server");
+  }
+
+//--- Start of the current trading day in server datetime, for HistorySelect
+//--- and the daily-loss guard. AUTO = CET on FTMO, otherwise server midnight.
+datetime ExpertDayStart()
+  {
+   datetime srv = TimeCurrent();
+   datetime gmt = ExpertGmtNow();
+   ENUM_EXPERT_DAY_TZ tz = ExpertResolvedDayTz();
+   MqlDateTime dt;
+   if(tz == EXPERT_DAY_TZ_SERVER)
+     {
+      TimeToStruct(srv, dt);
+      dt.hour = 0;
+      dt.min  = 0;
+      dt.sec  = 0;
+      return(StructToTime(dt));
+     }
+   int extra = 0;
+   if(tz == EXPERT_DAY_TZ_CET)
+      extra = ExpertCetOffsetSec(gmt);
+   datetime wall = gmt + extra;
+   TimeToStruct(wall, dt);
+   dt.hour = 0;
+   dt.min  = 0;
+   dt.sec  = 0;
+   datetime wall_mid = StructToTime(dt);
+   return(wall_mid - extra + (srv - gmt));
+  }
+
+bool ExpertInRolloverBlackout(string &why)
+  {
+   why = "";
+   if(!ExpertUseRolloverBlackout)
+      return(false);
+   MqlDateTime dt;
+   TimeToStruct(ExpertGmtNow(), dt);
+   int hour = ExpertRolloverHourGMT;
+   if(hour < 0)
+      hour = 0;
+   if(hour > 23)
+      hour = 23;
+   int before = ExpertRolloverMinsBefore;
+   int after  = ExpertRolloverMinsAfter;
+   if(before < 0)
+      before = 0;
+   if(after < 0)
+      after = 0;
+   int now_min = dt.hour * 60 + dt.min;
+   int roll = hour * 60;
+   int from = roll - before;
+   int to   = roll + after;
+   bool hit = false;
+   if(from < 0)
+      hit = (now_min >= from + 1440 || now_min <= to);
+   else if(to >= 1440)
+      hit = (now_min >= from || now_min <= to - 1440);
+   else
+      hit = (now_min >= from && now_min <= to);
+   if(!hit)
+      return(false);
+   why = "rollover blackout around " + IntegerToString(hour) + ":00 GMT";
+   return(true);
+  }
+
+bool ExpertChartAlive(const long id)
+  {
+   if(id == 0)
+      return(false);
+   for(long c = ChartFirst(); c >= 0; c = ChartNext(c))
+     {
+      if(c == id)
+         return(true);
+     }
+   return(false);
+  }
+
+bool ExpertPriceInsideFreeze(const bool is_buy, const double bid, const double ask,
+                             const double sl, const double tp, const double freeze_dist)
+  {
+   if(freeze_dist <= 0.0)
+      return(false);
+   if(is_buy)
+     {
+      if(sl > 0.0 && (bid - sl) <= freeze_dist)
+         return(true);
+      if(tp > 0.0 && (tp - ask) <= freeze_dist)
+         return(true);
+     }
+   else
+     {
+      if(sl > 0.0 && (sl - ask) <= freeze_dist)
+         return(true);
+      if(tp > 0.0 && (bid - tp) <= freeze_dist)
+         return(true);
+     }
+   return(false);
+  }
+
 bool ExpertMetalsInLondon(const string symbol)
   {
    if(!ExpertBlockMetalsInLondon)
@@ -432,8 +564,14 @@ bool ExpertCurrencyMatch(const string symbol, const string currency)
    StringToUpper(sym);
    if(StringFind(sym, u) >= 0)
       return(true);
-   if((StringFind(sym, "XAU") >= 0 || StringFind(sym, "XAG") >= 0) && u == "USD")
-      return(true);
+   if(StringFind(sym, "XAU") >= 0 || StringFind(sym, "XAG") >= 0)
+     {
+      if(u == "USD")
+         return(true);
+      if(ExpertNewsMetalsUsdEurGbpJpy &&
+         (u == "EUR" || u == "GBP" || u == "JPY"))
+         return(true);
+     }
    return(false);
   }
 
@@ -449,7 +587,15 @@ bool ExpertNewsBlocked(const string symbol, string &why)
    MqlCalendarValue values[];
    int got = CalendarValueHistory(values, from, to, NULL, NULL);
    if(got <= 0)
-      return(false); // fail open when the calendar feed is empty or unavailable
+     {
+      //--- 2.42 and earlier fail-open. 2.43 optional fail-closed when the feed is empty.
+      if(ExpertNewsFailClosed)
+        {
+         why = "calendar unavailable (fail-closed)";
+         return(true);
+        }
+      return(false);
+     }
    for(int i = 0; i < got; i++)
      {
       MqlCalendarEvent ev;
@@ -736,6 +882,14 @@ void ExpertManageExits()
          continue;
       if(!is_buy && (new_sl <= price || (tp > 0.0 && new_sl <= tp)))
          continue;
+      //--- 2.43: do not amend while bid/ask is inside freeze of the current SL or TP.
+      double freeze_dist = freeze * point;
+      if(ExpertPriceInsideFreeze(is_buy, bid, ask, sl, tp, freeze_dist))
+        {
+         Print("MolidoExpert 2.43: SL amend skipped on ", symbol,
+               " ticket ", ticket, " — price inside freeze level of current SL/TP");
+         continue;
+        }
       if(SmartAmendSl(symbol, ticket, new_sl, tp))
          Print("MolidoExpert 2.30: managed SL on ", symbol, " ticket ", ticket,
                " R=", DoubleToString(r_now, 2), " -> ", DoubleToString(new_sl, digits),
@@ -785,12 +939,9 @@ bool ExpertPolicyAllow(const string symbol, const string side,
 int ExpertTodayLossStreak()
   {
    datetime now = TimeCurrent();
-   MqlDateTime dt;
-   TimeToStruct(now, dt);
-   dt.hour = 0;
-   dt.min  = 0;
-   dt.sec  = 0;
-   datetime day0 = StructToTime(dt);
+   datetime day0 = ExpertDayStart();
+   if(day0 <= 0)
+      day0 = now;
    if(!HistorySelect(day0, now + 1))
      {
       g_ex_hist_ok = false;
@@ -957,11 +1108,16 @@ bool ExpertInstanceOnInit()
       datetime hb = (datetime)GlobalVariableGet(EX_GV_LOCK_HB);
       if(other != 0 && other != chart && hb > 0 && (TimeLocal() - hb) < 90)
         {
-         g_ex_standby = true;
-         Print("MolidoExpert 2.30: standby — another instance already owns login ",
-               AccountInfoInteger(ACCOUNT_LOGIN), " chart ", other,
-               ". This chart will not place orders.");
-         return(true);
+         if(ExpertChartAlive(other))
+           {
+            g_ex_standby = true;
+            Print("MolidoExpert 2.30: standby — another instance already owns login ",
+                  AccountInfoInteger(ACCOUNT_LOGIN), " chart ", other,
+                  ". This chart will not place orders.");
+            return(true);
+           }
+         Print("MolidoExpert 2.43: taking over single-instance lock — lock chart ",
+               other, " is gone");
         }
      }
    GlobalVariableSet(EX_GV_LOCK, (double)AccountInfoInteger(ACCOUNT_LOGIN));
@@ -986,6 +1142,11 @@ bool ExpertInstanceOnInit()
          " smartExits=", (ExpertUseSmartExits ? "on" : "off"),
          " volRisk=", (ExpertUseVolRisk ? "on" : "off"),
          " smcH1=", (ExpertUseSmcH1Trend ? "on" : "off"),
+         " dayTz=", ExpertDayTzName(),
+         " newsFailClosed=", (ExpertNewsFailClosed ? "on" : "off"),
+         " newsMetals4ccy=", (ExpertNewsMetalsUsdEurGbpJpy ? "on" : "off"),
+         " weekendCutoff=", (ExpertUseWeekendCutoff ? "on" : "off"),
+         " rollover=", (ExpertUseRolloverBlackout ? "on" : "off"),
          " safe=", ExpertSafeModeText());
    return(true);
   }

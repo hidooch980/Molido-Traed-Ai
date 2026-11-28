@@ -67,6 +67,9 @@ datetime g_demo_entries_day = 0;
 bool DemoNewsGateNewEntries();
 bool DemoNewsTradeActive();
 bool DemoDailyPnlPct(double &pnl_pct);
+bool DemoDailyPnlSnapshot(datetime &start, double &realized, double &floating,
+                          double &balance_ops, double &start_eq, double &daily_pnl,
+                          double &pnl_pct);
 bool ProfileIsProp();
 bool ProfileTargetReached();
 double ProfileProfitPct(double &start_eq);
@@ -676,12 +679,26 @@ bool ProfileInWeekendHoldWindow()
    if(!ProfileUsesWeekendHold())
       return(false);
    MqlDateTime dt;
-   TimeToStruct(TimeGMT(), dt);
+   datetime clock = TimeGMT();
+   int fri_hour = 21;
+#ifdef MOLIDO_EXPERT_UI
+   if(ExpertUseWeekendCutoff)
+     {
+      clock = (ExpertWeekendClock == EXPERT_WEEKEND_CLOCK_SERVER)
+              ? TimeCurrent() : ExpertGmtNow();
+      fri_hour = ExpertWeekendFridayHour;
+      if(fri_hour < 0)
+         fri_hour = 0;
+      if(fri_hour > 23)
+         fri_hour = 23;
+     }
+#endif
+   TimeToStruct(clock, dt);
    if(dt.day_of_week == 6)
       return(true);
    if(dt.day_of_week == 0 && dt.hour < 22)
       return(true);
-   if(dt.day_of_week == 5 && dt.hour >= 21)
+   if(dt.day_of_week == 5 && dt.hour >= fri_hour)
       return(true);
    return(false);
   }
@@ -827,6 +844,17 @@ void DemoScalperStatus(string &status, string &reason)
       reason = "weekend hold window";
       return;
      }
+#ifdef MOLIDO_EXPERT_UI
+   {
+      string rwhy = "";
+      if(ExpertInRolloverBlackout(rwhy))
+        {
+         status = "blocked";
+         reason = rwhy;
+         return;
+        }
+   }
+#endif
    if(DemoSafeModeStopped())
      {
       status = "blocked";
@@ -1018,53 +1046,69 @@ double DemoEffectiveMaxLots()
 //+------------------------------------------------------------------+
 datetime DemoDayStart()
   {
+#ifdef MOLIDO_EXPERT_UI
+   return(ExpertDayStart());
+#else
    MqlDateTime dt;
    TimeToStruct(TimeCurrent(), dt);
    dt.hour = 0;
    dt.min  = 0;
    dt.sec  = 0;
    return(StructToTime(dt));
+#endif
   }
 
 //+------------------------------------------------------------------+
 //| Realized + floating P&L for the current broker day, as a percent |
 //| of the implied start-of-day equity. false = data missing.        |
 //+------------------------------------------------------------------+
-bool DemoDailyPnlPct(double &pnl_pct)
+bool DemoDailyPnlSnapshot(datetime &start, double &realized, double &floating,
+                          double &balance_ops, double &start_eq, double &daily_pnl,
+                          double &pnl_pct)
   {
-   pnl_pct = 0.0;
-   datetime start = DemoDayStart();
+   start = 0;
+   realized = floating = balance_ops = start_eq = daily_pnl = pnl_pct = 0.0;
+   start = DemoDayStart();
    if(start <= 0)
       return(false);
-   if(!HistorySelect(start, TimeCurrent()))
+   if(!HistorySelect(start, TimeCurrent() + 1))
       return(false);
 
-   double realized = 0.0;
    int total = HistoryDealsTotal();
    for(int i = 0; i < total; i++)
      {
       ulong ticket = HistoryDealGetTicket(i);
       if(ticket == 0)
-         return(false);
+         continue; // 2.43: skip a bad ticket, do not abort the whole day
       long typ = HistoryDealGetInteger(ticket, DEAL_TYPE);
-      if(typ != DEAL_TYPE_BUY && typ != DEAL_TYPE_SELL)
-         continue;
-      realized += HistoryDealGetDouble(ticket, DEAL_PROFIT);
-      realized += HistoryDealGetDouble(ticket, DEAL_SWAP);
-      realized += HistoryDealGetDouble(ticket, DEAL_COMMISSION);
+      double net = HistoryDealGetDouble(ticket, DEAL_PROFIT)
+                   + HistoryDealGetDouble(ticket, DEAL_SWAP)
+                   + HistoryDealGetDouble(ticket, DEAL_COMMISSION);
+      if(typ == DEAL_TYPE_BUY || typ == DEAL_TYPE_SELL)
+         realized += net;
+      else
+         balance_ops += net; // deposits, credit, bonus, corrections — not trading P&L
      }
 
    double equity  = AccountInfoDouble(ACCOUNT_EQUITY);
    double balance = AccountInfoDouble(ACCOUNT_BALANCE);
    if(equity <= 0.0 || balance <= 0.0)
       return(false);
-   double floating   = equity - balance;
-   double daily_pnl  = realized + floating;
-   double start_eq   = equity - daily_pnl;
+   floating  = equity - balance;
+   daily_pnl = realized + floating;
+   start_eq  = equity - daily_pnl - balance_ops;
    if(start_eq <= 0.0)
       return(false);
    pnl_pct = 100.0 * daily_pnl / start_eq;
    return(true);
+  }
+
+bool DemoDailyPnlPct(double &pnl_pct)
+  {
+   pnl_pct = 0.0;
+   datetime start = 0;
+   double realized = 0.0, floating = 0.0, balance_ops = 0.0, start_eq = 0.0, daily_pnl = 0.0;
+   return(DemoDailyPnlSnapshot(start, realized, floating, balance_ops, start_eq, daily_pnl, pnl_pct));
   }
 
 //+------------------------------------------------------------------+
@@ -1088,14 +1132,38 @@ bool DemoSymbolOpen(const string symbol)
   }
 
 //+------------------------------------------------------------------+
+void DemoRebuildEntriesToday()
+  {
+   datetime start = DemoDayStart();
+   g_demo_entries_day = start;
+   g_demo_entries_today = 0;
+   if(start <= 0)
+      return;
+   if(!HistorySelect(start, TimeCurrent() + 1))
+      return;
+   int total = HistoryDealsTotal();
+   for(int i = 0; i < total; i++)
+     {
+      ulong ticket = HistoryDealGetTicket(i);
+      if(ticket == 0)
+         continue;
+      if((long)HistoryDealGetInteger(ticket, DEAL_MAGIC) != DEMO_SCALPER_MAGIC)
+         continue;
+      long typ = HistoryDealGetInteger(ticket, DEAL_TYPE);
+      if(typ != DEAL_TYPE_BUY && typ != DEAL_TYPE_SELL)
+         continue;
+      int entry = (int)HistoryDealGetInteger(ticket, DEAL_ENTRY);
+      if(entry != DEAL_ENTRY_IN && entry != DEAL_ENTRY_INOUT)
+         continue;
+      g_demo_entries_today++;
+     }
+  }
+
 void DemoResetDailyCounter()
   {
    datetime start = DemoDayStart();
    if(g_demo_entries_day != start)
-     {
-      g_demo_entries_day    = start;
-      g_demo_entries_today  = 0;
-     }
+      DemoRebuildEntriesToday();
   }
 
 //+------------------------------------------------------------------+
@@ -1336,6 +1404,16 @@ ENUM_DEMO_VERDICT DemoReview(const string symbol, const string side,
       reasons = "weekend hold window - no new entries";
       return(DEMO_BLOCK);
      }
+#ifdef MOLIDO_EXPERT_UI
+   {
+      string rwhy = "";
+      if(ExpertInRolloverBlackout(rwhy))
+        {
+         reasons = rwhy + " - no new entries";
+         return(DEMO_BLOCK);
+        }
+   }
+#endif
 
    double loss = -MathMin(0.0, daily_pnl_pct);
    double daily_cap = DemoActiveDailyPct();
@@ -1405,13 +1483,15 @@ ENUM_DEMO_VERDICT DemoReview(const string symbol, const string side,
      }
 
    long stops = SymbolInfoInteger(symbol, SYMBOL_TRADE_STOPS_LEVEL);
+   long freeze = SymbolInfoInteger(symbol, SYMBOL_TRADE_FREEZE_LEVEL);
    double point = SymbolInfoDouble(symbol, SYMBOL_POINT);
    if(point <= 0.0)
      {
       reasons = "missing: symbol point size";
       return(DEMO_BLOCK);
      }
-   if(stops > 0 && risk_dist < stops * point)
+   long min_lv = (stops > freeze ? stops : freeze);
+   if(min_lv > 0 && risk_dist < min_lv * point)
      {
       reasons = "stop inside the broker minimum; not widened";
       return(DEMO_BLOCK);
@@ -1546,6 +1626,9 @@ bool DemoScalperOnInit()
             " (false = no new orders until you set it)");
       if(DemoKillEngaged())
          Print("MolidoScalper: kill switch is ON - no new orders will be sent");
+      DemoRebuildEntriesToday();
+      Print("MolidoScalper: rebuilt today's entries from history: ",
+            g_demo_entries_today, " since ", TimeToString(g_demo_entries_day, TIME_DATE|TIME_MINUTES));
      }
    return(true);
   }
@@ -1680,30 +1763,35 @@ bool DemoTrendSignal(const string symbol, string &side, double &entry, double &s
   }
 
 //+------------------------------------------------------------------+
+bool DemoSendRetriable(const uint retcode)
+  {
+   return(retcode == TRADE_RETCODE_REQUOTE
+          || retcode == TRADE_RETCODE_PRICE_OFF
+          || retcode == TRADE_RETCODE_PRICE_CHANGED
+          || retcode == TRADE_RETCODE_INVALID_PRICE);
+  }
+
+bool DemoSendAccepted(const uint retcode)
+  {
+   return(retcode == TRADE_RETCODE_DONE
+          || retcode == TRADE_RETCODE_PLACED
+          || retcode == TRADE_RETCODE_DONE_PARTIAL);
+  }
+
 bool DemoSend(const string symbol, const string side, const double lots,
               const double sl, const double tp)
   {
    if(lots <= 0.0 || sl <= 0.0)
       return(false);
-   MqlTradeRequest request;
-   MqlTradeResult  result;
-   ZeroMemory(request);
-   ZeroMemory(result);
-   request.action       = TRADE_ACTION_DEAL;
-   request.symbol       = symbol;
-   request.volume       = lots;
-   request.type         = (side == "sell") ? ORDER_TYPE_SELL : ORDER_TYPE_BUY;
-   request.price        = (side == "sell") ? SymbolInfoDouble(symbol, SYMBOL_BID)
-                                           : SymbolInfoDouble(symbol, SYMBOL_ASK);
-   request.sl           = sl;
-   request.tp           = tp;
-   request.deviation    = MaxSlippagePts;
-   request.type_filling = MolidoFilling(symbol);
-   request.magic        = DEMO_SCALPER_MAGIC;
-   request.comment      = "molido-scalp";
+   int digits = (int)SymbolInfoInteger(symbol, SYMBOL_DIGITS);
+   double min_lot = SymbolInfoDouble(symbol, SYMBOL_VOLUME_MIN);
+   double step    = SymbolInfoDouble(symbol, SYMBOL_VOLUME_STEP);
+   if(min_lot <= 0.0)
+      min_lot = 0.01;
+   if(step <= 0.0)
+      step = min_lot;
+   ENUM_ORDER_TYPE_FILLING filling = MolidoFilling(symbol);
 
-   if(request.price <= 0.0 || request.sl <= 0.0)
-      return(false);
    if(!DemoAccountOk() || !DemoTradingAllowed() || !DemoTerminalTradable())
       return(false);
    if(!CoordCanOpen(DemoActiveMaxPositions()))
@@ -1711,22 +1799,86 @@ bool DemoSend(const string symbol, const string side, const double lots,
    if(!CoordLock())
       return(false);
 
-   bool sent = OrderSend(request, result);
-   CoordUnlock();
-   if(!sent || (result.retcode != TRADE_RETCODE_DONE && result.retcode != TRADE_RETCODE_PLACED))
+   double remain = lots;
+   double filled = 0.0;
+   ulong  last_order = 0;
+   int    attempts = 0;
+   const int kMaxAttempts = 5;
+
+   while(remain + 1e-12 >= min_lot && attempts < kMaxAttempts)
      {
-      Print("MolidoScalper: OrderSend failed retcode ", result.retcode, " ", result.comment);
-      return(false);
+      attempts++;
+      double vol = MathFloor(remain / step + 1e-12) * step;
+      if(vol + 1e-12 < min_lot)
+         break;
+
+      MqlTradeRequest request;
+      MqlTradeResult  result;
+      ZeroMemory(request);
+      ZeroMemory(result);
+      request.action       = TRADE_ACTION_DEAL;
+      request.symbol       = symbol;
+      request.volume       = vol;
+      request.type         = (side == "sell") ? ORDER_TYPE_SELL : ORDER_TYPE_BUY;
+      request.price        = (side == "sell") ? SymbolInfoDouble(symbol, SYMBOL_BID)
+                                              : SymbolInfoDouble(symbol, SYMBOL_ASK);
+      request.sl           = sl;
+      request.tp           = tp;
+      request.deviation    = MaxSlippagePts;
+      request.type_filling = filling;
+      request.magic        = DEMO_SCALPER_MAGIC;
+      request.comment      = "molido-scalp";
+      if(request.price <= 0.0 || request.sl <= 0.0)
+        {
+         Print("MolidoScalper: OrderSend aborted on ", symbol, " — missing bid/ask");
+         break;
+        }
+
+      bool sent = OrderSend(request, result);
+      Print("MolidoScalper: OrderSend ", symbol, " ", side,
+            " retcode ", result.retcode, " ", result.comment,
+            " filling ", IntegerToString((int)filling),
+            " req ", DoubleToString(vol, 2),
+            " filled ", DoubleToString(result.volume, 2),
+            " price ", DoubleToString(result.price, digits));
+      if(!sent || !DemoSendAccepted(result.retcode))
+        {
+         if(DemoSendRetriable(result.retcode) && attempts < kMaxAttempts)
+           {
+            if(!(bool)MQLInfoInteger(MQL_TESTER))
+               Sleep(50);
+            continue;
+           }
+         if(filled <= 0.0)
+            Print("MolidoScalper: OrderSend failed retcode ", result.retcode, " ", result.comment);
+         break;
+        }
+
+      double got = (result.volume > 0.0 ? result.volume : vol);
+      if(got > remain)
+         got = remain;
+      filled += got;
+      remain -= got;
+      last_order = result.order;
+      double sl_gap = MathAbs(request.price - sl);
+      double tp_gap = MathAbs(tp - request.price);
+      if(sl_gap > 0.0 && result.price > 0.0)
+        {
+         string note = Reanchor(symbol, side, result.order, result.price, sl_gap, tp_gap, result.deal);
+         Print("MolidoScalper: Reanchor ", symbol, " ", note);
+        }
+      if(result.retcode != TRADE_RETCODE_DONE_PARTIAL)
+         break;
      }
 
-   double sl_gap = MathAbs(request.price - sl);
-   double tp_gap = MathAbs(tp - request.price);
-   if(sl_gap > 0.0 && result.price > 0.0)
-      Reanchor(symbol, side, result.order, result.price, sl_gap, tp_gap);
-   Print("MolidoScalper: filled ", side, " ", DoubleToString(lots, 2), " ", symbol,
-         " ticket ", result.order);
+   CoordUnlock();
+   if(filled <= 0.0)
+      return(false);
+
+   Print("MolidoScalper: filled ", side, " ", DoubleToString(filled, 2), " of ",
+         DoubleToString(lots, 2), " ", symbol, " ticket ", last_order);
    g_demo_entries_today++;
-   DemoJournalShot("open", symbol, result.order);
+   DemoJournalShot("open", symbol, last_order);
    return(true);
   }
 

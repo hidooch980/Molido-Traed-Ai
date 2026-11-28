@@ -166,6 +166,10 @@ bool DemoTradingAllowed();
 bool DemoScalperOnInit();
 void DemoScalperOnTick();
 void DemoScalperOnTimer();
+datetime DemoDayStart();
+bool DemoDailyPnlSnapshot(datetime &start, double &realized, double &floating,
+                          double &balance_ops, double &start_eq, double &daily_pnl,
+                          double &pnl_pct);
 bool DemoRefuseUnsafeOpen(const string id, const string symbol, const string side,
                           const double lots, const double sl, const double tp,
                           const double sl_gap);
@@ -442,13 +446,17 @@ void WritePositions()
 //+------------------------------------------------------------------+
 void WriteDailySummary()
   {
-   MqlDateTime dt;
-   TimeToStruct(TimeCurrent(), dt);
-   dt.hour = 0;
-   dt.min  = 0;
-   dt.sec  = 0;
-   datetime start = StructToTime(dt);
-   HistorySelect(start, TimeCurrent());
+   datetime start = DemoDayStart();
+   if(start <= 0)
+     {
+      MqlDateTime dt;
+      TimeToStruct(TimeCurrent(), dt);
+      dt.hour = 0;
+      dt.min  = 0;
+      dt.sec  = 0;
+      start = StructToTime(dt);
+     }
+   HistorySelect(start, TimeCurrent() + 1);
    int trades = 0, wins = 0, losses = 0;
    double gross_win = 0.0, gross_loss = 0.0, daily_pnl = 0.0;
    int total = HistoryDealsTotal();
@@ -472,6 +480,15 @@ void WriteDailySummary()
      }
    double pf = (gross_loss > 0.0 ? gross_win / gross_loss : (gross_win > 0.0 ? 99.0 : 0.0));
    double wr = (trades > 0 ? 100.0 * wins / trades : 0.0);
+   double closed_molido = daily_pnl;
+   double realized = 0.0, floating = 0.0, balance_ops = 0.0, start_eq = 0.0, guard_pnl = 0.0, pnl_pct = 0.0;
+   datetime snap_start = start;
+   if(DemoDailyPnlSnapshot(snap_start, realized, floating, balance_ops, start_eq, guard_pnl, pnl_pct))
+     {
+      if(snap_start > 0)
+         start = snap_start;
+      daily_pnl = guard_pnl;
+     }
    string json = "{";
    json += "\"date\":\"" + TimeToString(start, TIME_DATE) + "\",";
    json += "\"published_at\":\"" + TimeToString(TimeGMT(), TIME_DATE | TIME_SECONDS) + "\",";
@@ -485,6 +502,12 @@ void WriteDailySummary()
    json += "\"balance\":" + DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2) + ",";
    json += "\"equity\":" + DoubleToString(AccountInfoDouble(ACCOUNT_EQUITY), 2) + ",";
    json += "\"daily_pnl\":" + DoubleToString(daily_pnl, 2) + ",";
+   json += "\"daily_pnl_closed_molido\":" + DoubleToString(closed_molido, 2) + ",";
+   json += "\"daily_pnl_pct\":" + DoubleToString(pnl_pct, 3) + ",";
+   json += "\"day_start\":\"" + TimeToString(start, TIME_DATE | TIME_SECONDS) + "\",";
+#ifdef MOLIDO_EXPERT_UI
+   json += "\"day_tz\":\"" + ExpertDayTzName() + "\",";
+#endif
    json += "\"trades\":" + IntegerToString(trades) + ",";
    json += "\"wins\":" + IntegerToString(wins) + ",";
    json += "\"losses\":" + IntegerToString(losses) + ",";
@@ -1092,22 +1115,54 @@ bool RealAccountRefused(string id)
 //| the old levels, so the position is never unprotected - this moves |
 //| a stop that exists, it does not add a missing one.                |
 //+------------------------------------------------------------------+
-string Reanchor(const string symbol, const string side, const ulong ticket,
-                const double fill, const double sl_gap, const double tp_gap)
+bool MolidoSelectPosition(const string symbol, const ulong order_ticket, const ulong deal_ticket)
   {
-   //--- Only the position this deal opened. On a netting account a second
-   //--- deal in the same symbol merges into the existing position, and
-   //--- moving that position's stop would re-shape a trade this request did
-   //--- not open. In hedging mode the position carries the opening order's
-   //--- ticket, so failing to select it is the netting case and is left
-   //--- alone rather than guessed at.
-   if(!PositionSelectByTicket(ticket))
+   if(order_ticket > 0 && PositionSelectByTicket(order_ticket))
+     {
+      if(PositionGetString(POSITION_SYMBOL) == symbol)
+         return(true);
+     }
+   if(deal_ticket > 0 && HistoryDealSelect(deal_ticket))
+     {
+      ulong pos_id = (ulong)HistoryDealGetInteger(deal_ticket, DEAL_POSITION_ID);
+      if(pos_id > 0)
+        {
+         if(PositionSelectByTicket(pos_id) && PositionGetString(POSITION_SYMBOL) == symbol)
+            return(true);
+         int total = PositionsTotal();
+         for(int i = 0; i < total; i++)
+           {
+            ulong tk = PositionGetTicket(i);
+            if(tk == 0 || !PositionSelectByTicket(tk))
+               continue;
+            if(PositionGetString(POSITION_SYMBOL) == symbol &&
+               (ulong)PositionGetInteger(POSITION_IDENTIFIER) == pos_id)
+               return(true);
+           }
+        }
+     }
+   //--- Netting: one position per symbol. Only used when deal/order tickets
+   //--- did not identify a position (hedge tickets usually do).
+   if(PositionSelect(symbol) && PositionGetString(POSITION_SYMBOL) == symbol)
+      return(true);
+   return(false);
+  }
+
+string Reanchor(const string symbol, const string side, const ulong ticket,
+                const double fill, const double sl_gap, const double tp_gap,
+                const ulong deal = 0)
+  {
+   //--- Prefer the deal/position identifier, then the order ticket, then
+   //--- (netting only) the single position on the symbol.
+   if(!MolidoSelectPosition(symbol, ticket, deal))
       return("filled; levels left as sent - no position with this ticket");
 
    int    digits = (int)SymbolInfoInteger(symbol, SYMBOL_DIGITS);
    double point  = SymbolInfoDouble(symbol, SYMBOL_POINT);
    long   stops  = SymbolInfoInteger(symbol, SYMBOL_TRADE_STOPS_LEVEL);
-   double nearest = stops * point;
+   long   freeze = SymbolInfoInteger(symbol, SYMBOL_TRADE_FREEZE_LEVEL);
+   long   min_lv = (stops > freeze ? stops : freeze);
+   double nearest = min_lv * point;
 
    //--- A distance the broker will not hold is not a stop. Reported rather
    //--- than clamped: a stop quietly widened to the venue's minimum is a
@@ -1343,10 +1398,12 @@ ENUM_ORDER_TYPE_FILLING MolidoFilling(const string symbol)
    long allowed = 0;
    if(!SymbolInfoInteger(symbol, SYMBOL_FILLING_MODE, allowed))
       return(ORDER_FILLING_RETURN);
-   if((allowed & SYMBOL_FILLING_IOC) != 0)
-      return(ORDER_FILLING_IOC);
+   //--- 2.43: prefer FOK (all-or-nothing) so risk size is not silently partial.
+   //--- If the venue only allows IOC, callers retry any remainder.
    if((allowed & SYMBOL_FILLING_FOK) != 0)
       return(ORDER_FILLING_FOK);
+   if((allowed & SYMBOL_FILLING_IOC) != 0)
+      return(ORDER_FILLING_IOC);
    return(ORDER_FILLING_RETURN);
   }
 
@@ -1485,7 +1542,7 @@ void ExecuteOne(string filename)
 
    string note = "filled";
    if(sl_gap > 0.0 && result.price > 0.0)
-      note = Reanchor(symbol, side, result.order, result.price, sl_gap, tp_gap);
+      note = Reanchor(symbol, side, result.order, result.price, sl_gap, tp_gap, result.deal);
 
    WriteResult(id, true, result.order, result.price, note);
    Print("MolidoBridge: executed ", side, " ", lots, " ", symbol, " ticket ", result.order);
@@ -1529,14 +1586,11 @@ void WriteDeals()
       return;
      }
 
-   int handle = FileOpen("molido_deals.json", FLAGS);
-   if(handle == INVALID_HANDLE)
-      return;
-
-   FileWriteString(handle, "{\"published_at\":\"" +
-                   TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS) + "\",");
-   FileWriteString(handle, "\"window_days\":" + IntegerToString(DealHistoryDays) + ",");
-   FileWriteString(handle, "\"deals\":[");
+   string json = "{\"published_at\":\"" +
+                   TimeToString(TimeCurrent(), TIME_DATE | TIME_SECONDS) + "\",";
+   json += "\"login\":" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + ",";
+   json += "\"window_days\":" + IntegerToString(DealHistoryDays) + ",";
+   json += "\"deals\":[";
 
    int total = HistoryDealsTotal();
    bool first = true;
@@ -1571,41 +1625,41 @@ void WriteDeals()
          continue;
 
       if(!first)
-         FileWriteString(handle, ",");
+         json += ",";
       first = false;
 
       double profit = HistoryDealGetDouble(ticket, DEAL_PROFIT);
       double swap   = HistoryDealGetDouble(ticket, DEAL_SWAP);
       double fee    = HistoryDealGetDouble(ticket, DEAL_COMMISSION);
 
-      FileWriteString(handle, "{\"ticket\":" + IntegerToString((long)ticket) + ",");
-      FileWriteString(handle, "\"entry\":" + IntegerToString(entry) + ",");
-      FileWriteString(handle, "\"type\":" + IntegerToString(kind) + ",");
-      FileWriteString(handle, "\"is_charge\":" + (charge ? "true" : "false") + ",");
-      FileWriteString(handle, "\"symbol\":\"" +
-                      Escape(HistoryDealGetString(ticket, DEAL_SYMBOL)) + "\",");
-      FileWriteString(handle, "\"side\":\"" +
-                      (HistoryDealGetInteger(ticket, DEAL_TYPE) == DEAL_TYPE_BUY ? "buy" : "sell") + "\",");
-      FileWriteString(handle, "\"volume\":" +
-                      DoubleToString(HistoryDealGetDouble(ticket, DEAL_VOLUME), 4) + ",");
-      FileWriteString(handle, "\"price\":" +
-                      DoubleToString(HistoryDealGetDouble(ticket, DEAL_PRICE), 8) + ",");
-      FileWriteString(handle, "\"profit\":" + DoubleToString(profit, 2) + ",");
-      FileWriteString(handle, "\"swap\":" + DoubleToString(swap, 2) + ",");
-      FileWriteString(handle, "\"commission\":" + DoubleToString(fee, 2) + ",");
+      json += "{\"ticket\":" + IntegerToString((long)ticket) + ",";
+      json += "\"entry\":" + IntegerToString(entry) + ",";
+      json += "\"type\":" + IntegerToString(kind) + ",";
+      json += "\"is_charge\":" + (charge ? "true" : "false") + ",";
+      json += "\"symbol\":\"" +
+                      Escape(HistoryDealGetString(ticket, DEAL_SYMBOL)) + "\",";
+      json += "\"side\":\"" +
+                      (HistoryDealGetInteger(ticket, DEAL_TYPE) == DEAL_TYPE_BUY ? "buy" : "sell") + "\",";
+      json += "\"volume\":" +
+                      DoubleToString(HistoryDealGetDouble(ticket, DEAL_VOLUME), 4) + ",";
+      json += "\"price\":" +
+                      DoubleToString(HistoryDealGetDouble(ticket, DEAL_PRICE), 8) + ",";
+      json += "\"profit\":" + DoubleToString(profit, 2) + ",";
+      json += "\"swap\":" + DoubleToString(swap, 2) + ",";
+      json += "\"commission\":" + DoubleToString(fee, 2) + ",";
       //--- Published summed as well as split. Every page that shows "profit"
       //--- without swap and commission is showing a number the account never
       //--- saw, and the three are stored separately by the terminal.
-      FileWriteString(handle, "\"net\":" + DoubleToString(profit + swap + fee, 2) + ",");
-      FileWriteString(handle, "\"closed_at\":\"" +
+      json += "\"net\":" + DoubleToString(profit + swap + fee, 2) + ",";
+      json += "\"closed_at\":\"" +
                       TimeToString((datetime)HistoryDealGetInteger(ticket, DEAL_TIME),
-                                   TIME_DATE | TIME_SECONDS) + "\",");
-      FileWriteString(handle, "\"comment\":\"" +
-                      Escape(HistoryDealGetString(ticket, DEAL_COMMENT)) + "\"}");
+                                   TIME_DATE | TIME_SECONDS) + "\",";
+      json += "\"comment\":\"" +
+                      Escape(HistoryDealGetString(ticket, DEAL_COMMENT)) + "\"}";
      }
 
-   FileWriteString(handle, "]}");
-   FileClose(handle);
+   json += "]}";
+   WriteCommonPayload("molido_deals.json", json, true);
   }
 
 void OnTimer()

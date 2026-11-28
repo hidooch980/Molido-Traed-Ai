@@ -3,7 +3,7 @@
 //| Upgrade of Molido_Master: same safety, auto-detect, real block.  |
 //+------------------------------------------------------------------+
 #property copyright   "MolidoTrade AI"
-#property version     "2.42"
+#property version     "2.43"
 #property description "Molido Expert – AI Trading Power. Demo only; real accounts blocked."
 #define MOLIDO_EXPERT_UI
 #define MOLIDO_EA_NAME          "Molido_Expert"
@@ -20,7 +20,7 @@
 #define MOLIDO_DEFAULT_REHEARSAL true
 #define MOLIDO_USE_FIBO         false
 #define MOLIDO_REAL_SUPPORTED   false
-#define MOLIDO_EA_VERSION       "2.42"
+#define MOLIDO_EA_VERSION       "2.43"
 //--- Expert 2.30 safety (demo). These only tighten shared Risk Brain caps.
 input group "Expert 2.30 safety"
 input double ExpertMetalRiskPct         = 0.15;  // XAU/XAG risk % (never above the 0.5% hard cap)
@@ -74,6 +74,30 @@ input double ExpertVolRiskLowPct        = 20.0;  // ATR% at/below this → full 
 input double ExpertVolRiskHighPct       = 80.0;  // ATR% at/above this → min factor
 input double ExpertVolRiskMinFactor     = 0.25;  // floor size factor in high vol
 input bool   ExpertUseSmcH1Trend        = false; // SMC entries need H1 EMA50/200 agreement
+enum ENUM_EXPERT_DAY_TZ
+  {
+   EXPERT_DAY_TZ_AUTO   = 0, // CET for FTMO profile, server otherwise
+   EXPERT_DAY_TZ_SERVER = 1,
+   EXPERT_DAY_TZ_GMT    = 2,
+   EXPERT_DAY_TZ_CET    = 3
+  };
+enum ENUM_EXPERT_WEEKEND_CLOCK
+  {
+   EXPERT_WEEKEND_CLOCK_GMT    = 0,
+   EXPERT_WEEKEND_CLOCK_SERVER = 1
+  };
+input group "Expert 2.43 safety (on by default)"
+input ENUM_EXPERT_DAY_TZ ExpertDayResetTz = EXPERT_DAY_TZ_AUTO; // daily-loss / report day boundary
+input group "Expert 2.43 news / weekend (default off)"
+input bool   ExpertNewsFailClosed         = false; // when news filter is on, empty calendar blocks
+input bool   ExpertNewsMetalsUsdEurGbpJpy = false; // metals also match EUR/GBP/JPY (USD already does)
+input bool   ExpertUseWeekendCutoff       = false; // off = current GMT Fri 21 / Sun 22
+input ENUM_EXPERT_WEEKEND_CLOCK ExpertWeekendClock = EXPERT_WEEKEND_CLOCK_GMT;
+input int    ExpertWeekendFridayHour      = 21;    // flatten from this hour on Friday
+input bool   ExpertUseRolloverBlackout    = false; // optional daily rollover entry blackout
+input int    ExpertRolloverHourGMT        = 21;
+input int    ExpertRolloverMinsBefore     = 15;
+input int    ExpertRolloverMinsAfter      = 15;
 //--- Dashboard size only. These do not change trading logic.
 enum ENUM_DASH_UI_SIZE
   {
