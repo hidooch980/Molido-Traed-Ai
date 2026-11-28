@@ -1988,6 +1988,20 @@ void DemoEvaluateSymbol(const string raw_name)
       return;
      }
 
+#ifdef MOLIDO_EXPERT_UI
+   //--- 2.44 agents (each default off): RK02 levels first, then blocking gate.
+   if(Ag244AnyOn())
+     {
+      string awhy = "";
+      if(!Ag244RK02(symbol, side, entry, sl, tp, awhy) ||
+         !Ag244Gate(symbol, side, entry, tp, spread, awhy))
+        {
+         SmcSignalBlocked(symbol, side, awhy);
+         DemoLog(symbol, side, DEMO_BLOCK, awhy, 0, entry, sl, tp, spread, atr, 0, 0, 0);
+         return;
+        }
+     }
+#endif
    double risk_pct = 0.0, size_factor = 0.0, daily_pnl_pct = 0.0;
    string reasons = "";
    ENUM_DEMO_VERDICT verdict = DemoReview(symbol, side, entry, sl, tp, spread, atr,
@@ -2011,6 +2025,19 @@ void DemoEvaluateSymbol(const string raw_name)
 #endif
    double lots = DemoSizeLots(AccountInfoDouble(ACCOUNT_BALANCE), risk_pct, sl_dist,
                               tick_size, tick_value, lot_step, min_lot, max_lot);
+#ifdef MOLIDO_EXPERT_UI
+   if(lots > 0.0 && AgUseRK03)
+     {
+      lots = Ag244RK03(symbol, lots, sl_dist);
+      if(lots <= 0.0)
+        {
+         SmcSignalBlocked(symbol, side, "RK03: size unavailable or below min lot");
+         DemoLog(symbol, side, DEMO_BLOCK, "RK03: size unavailable or below min lot",
+                 0, entry, sl, tp, spread, atr, daily_pnl_pct, risk_pct, size_factor);
+         return;
+        }
+     }
+#endif
    if(lots <= 0.0)
      {
       SmcSignalBlocked(symbol, side, "size failed (missing tick value or budget too small)");

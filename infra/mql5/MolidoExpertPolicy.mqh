@@ -14,6 +14,7 @@
 double DemoAtr(const string symbol, const ENUM_TIMEFRAMES tf, const int period);
 double DemoEma(const string symbol, const ENUM_TIMEFRAMES tf, const int period, const int shift);
 bool   SmartAmendSl(const string symbol, const ulong ticket, const double sl, const double tp);
+string Ag244Flags();
 
 string   g_ex_lots_symbol = "";
 bool     g_ex_lock_owner  = false;
@@ -1147,6 +1148,7 @@ bool ExpertInstanceOnInit()
          " newsMetals4ccy=", (ExpertNewsMetalsUsdEurGbpJpy ? "on" : "off"),
          " weekendCutoff=", (ExpertUseWeekendCutoff ? "on" : "off"),
          " rollover=", (ExpertUseRolloverBlackout ? "on" : "off"),
+         " agents244[", Ag244Flags(), "]",
          " safe=", ExpertSafeModeText());
    return(true);
   }

@@ -3,7 +3,7 @@
 //| Upgrade of Molido_Master: same safety, auto-detect, real block.  |
 //+------------------------------------------------------------------+
 #property copyright   "MolidoTrade AI"
-#property version     "2.43"
+#property version     "2.44"
 #property description "Molido Expert – AI Trading Power. Demo only; real accounts blocked."
 #define MOLIDO_EXPERT_UI
 #define MOLIDO_EA_NAME          "Molido_Expert"
@@ -20,7 +20,7 @@
 #define MOLIDO_DEFAULT_REHEARSAL true
 #define MOLIDO_USE_FIBO         false
 #define MOLIDO_REAL_SUPPORTED   false
-#define MOLIDO_EA_VERSION       "2.43"
+#define MOLIDO_EA_VERSION       "2.44"
 //--- Expert 2.30 safety (demo). These only tighten shared Risk Brain caps.
 input group "Expert 2.30 safety"
 input double ExpertMetalRiskPct         = 0.15;  // XAU/XAG risk % (never above the 0.5% hard cap)
@@ -98,6 +98,29 @@ input bool   ExpertUseRolloverBlackout    = false; // optional daily rollover en
 input int    ExpertRolloverHourGMT        = 21;
 input int    ExpertRolloverMinsBefore     = 15;
 input int    ExpertRolloverMinsAfter      = 15;
+input group "Expert 2.44 agents (each default off; tighten/block only)"
+input bool   AgUseRK01             = false; // RK01 chief risk guard
+input double AgRK01DailyStopPct    = 2.0;   // block new entries at this daily loss %
+input double AgRK01MaxDdPct        = 6.0;   // block at this total drawdown % from start
+input double AgRK01MaxOpenRiskPct  = 1.0;   // block when open SL risk >= this % equity
+input bool   AgUseRK02             = false; // RK02 ATR SL/TP
+input double AgRK02MinAtr          = 1.0;   // SL distance floor x ATR14 M15
+input double AgRK02MaxAtr          = 3.0;   // SL distance cap x ATR14 M15
+input double AgRK02RR              = 2.0;   // TP = RR x SL distance
+input bool   AgUseRK03             = false; // RK03 sizing from SL distance
+input double AgRK03RiskPct         = 0.25;  // equity risk %; result only lowers lots
+input bool   AgUseRK05             = false; // RK05 FTMO 5%/10% monitor with buffer
+input double AgRK05BufferFrac      = 0.80;  // block at 80% of each FTMO limit
+input bool   AgUseAI01             = false; // AI01 regime filter
+input double AgAI01VolatilePct     = 90.0;  // H1 ATR percentile => VOLATILE
+input double AgAI01MinAdx          = 18.0;  // H1 ADX below => RANGE
+input bool   AgUseTA04             = false; // TA04 HTF trend (H4 EMA50/200 + H1 EMA50)
+input bool   AgUseSC05             = false; // SC05 spread intelligence
+input double AgSC05MaxSpreadAtr    = 0.15;  // spread / ATR14 M15
+input double AgSC05MaxCostEdge     = 0.10;  // spread / TP distance
+input bool   AgUseRT06             = false; // RT06 news blackout (fail-closed)
+input int    AgRT06MinsBefore      = 30;
+input int    AgRT06MinsAfter       = 15;
 //--- Dashboard size only. These do not change trading logic.
 enum ENUM_DASH_UI_SIZE
   {

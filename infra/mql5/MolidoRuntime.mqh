@@ -2276,6 +2276,7 @@ bool MolidoRequestUpdate()
 #include "MolidoV2Filters.mqh"
 #include "MolidoSMC.mqh"     // 2.31 Smart Money (default off)
 #include "MolidoRocket.mqh"  // 2.31 Rocket Hunter (default off)
+#include "MolidoAgents.mqh"  // 2.44 agent ports (each default off)
 #endif
 #include "MolidoDemoScalper.mqh"
 #include "MolidoFibo.mqh"
