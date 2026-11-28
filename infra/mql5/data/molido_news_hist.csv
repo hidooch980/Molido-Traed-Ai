@@ -1,0 +1,1719 @@
+time_utc,currency,impact,title,src
+2023-01-03 20:30,USD,High,JOLTS Job Openings,ff
+2023-01-04 15:00,USD,High,ISM Manufacturing PMI,ff
+2023-01-04 19:00,USD,High,FOMC Meeting Minutes,ff
+2023-01-05 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-01-05 20:30,USD,High,Average Hourly Earnings m/m,ff
+2023-01-05 20:30,USD,High,ISM Services PMI,ff
+2023-01-05 20:30,USD,High,Non-Farm Employment Change,ff
+2023-01-05 20:30,USD,High,Unemployment Rate,ff
+2023-01-10 14:00,USD,High,Fed Chair Powell Speaks,ff
+2023-01-11 20:30,USD,High,CPI m/m,ff
+2023-01-11 20:30,USD,High,CPI y/y,ff
+2023-01-12 13:30,USD,High,Core CPI m/m,ff
+2023-01-13 07:00,GBP,High,GDP m/m,ff
+2023-01-13 15:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-01-16 15:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-01-16 20:30,GBP,High,Claimant Count Change,ff
+2023-01-16 20:30,USD,High,Empire State Manufacturing Index,ff
+2023-01-17 20:30,JPY,High,Monetary Policy Statement,ff
+2023-01-17 20:30,USD,High,Core PPI m/m,ff
+2023-01-17 20:30,USD,High,Core Retail Sales m/m,ff
+2023-01-17 20:30,USD,High,PPI m/m,ff
+2023-01-17 20:30,USD,High,Retail Sales m/m,ff
+2023-01-18 02:40,JPY,High,BOJ Outlook Report,ff
+2023-01-18 06:30,JPY,High,BOJ Press Conference,ff
+2023-01-18 07:00,GBP,High,CPI y/y,ff
+2023-01-23 20:30,GBP,High,Flash Services PMI,ff
+2023-01-24 09:30,GBP,High,Flash Manufacturing PMI,ff
+2023-01-24 14:45,USD,High,Flash Services PMI,ff
+2023-01-26 13:30,USD,High,Advance GDP q/q,ff
+2023-01-27 13:30,USD,High,Core PCE Price Index m/m,ff
+2023-01-31 15:00,USD,High,CB Consumer Confidence,ff
+2023-01-31 20:30,USD,High,FOMC Statement,ff
+2023-01-31 20:30,USD,High,JOLTS Job Openings,ff
+2023-02-01 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-02-01 15:00,USD,High,ISM Manufacturing PMI,ff
+2023-02-01 19:00,USD,High,Federal Funds Rate,ff
+2023-02-01 19:30,USD,High,FOMC Press Conference,ff
+2023-02-01 20:30,EUR,High,Monetary Policy Statement,ff
+2023-02-01 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-02-01 20:30,GBP,High,Monetary Policy Summary,ff
+2023-02-01 20:30,GBP,High,Official Bank Rate,ff
+2023-02-02 12:00,GBP,High,BOE Monetary Policy Report,ff
+2023-02-02 12:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-02-02 13:15,EUR,High,Main Refinancing Rate,ff
+2023-02-02 13:45,EUR,High,ECB Press Conference,ff
+2023-02-02 20:30,USD,High,Non-Farm Employment Change,ff
+2023-02-02 20:30,USD,High,Unemployment Rate,ff
+2023-02-03 13:30,USD,High,Average Hourly Earnings m/m,ff
+2023-02-03 15:00,USD,High,ISM Services PMI,ff
+2023-02-07 17:40,USD,High,Fed Chair Powell Speaks,ff
+2023-02-08 14:15,USD,High,FOMC Member Williams Speaks,ff
+2023-02-09 09:45,GBP,High,Monetary Policy Report Hearings,ff
+2023-02-10 07:00,GBP,High,GDP m/m,ff
+2023-02-10 15:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-02-13 20:30,GBP,High,Claimant Count Change,ff
+2023-02-13 20:30,USD,High,CPI m/m,ff
+2023-02-13 20:30,USD,High,CPI y/y,ff
+2023-02-14 13:30,USD,High,Core CPI m/m,ff
+2023-02-14 20:30,USD,High,Core Retail Sales m/m,ff
+2023-02-14 20:30,USD,High,Empire State Manufacturing Index,ff
+2023-02-14 20:30,USD,High,Retail Sales m/m,ff
+2023-02-15 07:00,GBP,High,CPI y/y,ff
+2023-02-15 20:30,USD,High,PPI m/m,ff
+2023-02-16 13:30,USD,High,Core PPI m/m,ff
+2023-02-20 20:30,GBP,High,Flash Services PMI,ff
+2023-02-20 20:30,USD,High,Flash Services PMI,ff
+2023-02-21 09:30,GBP,High,Flash Manufacturing PMI,ff
+2023-02-22 19:00,USD,High,FOMC Meeting Minutes,ff
+2023-02-22 20:30,USD,High,Prelim GDP q/q,ff
+2023-02-24 00:34,JPY,High,BOJ Gov Ueda Speaks,ff
+2023-02-24 13:30,USD,High,Core PCE Price Index m/m,ff
+2023-02-27 04:10,JPY,High,BOJ Gov Ueda Speaks,ff
+2023-02-28 15:00,USD,High,CB Consumer Confidence,ff
+2023-02-28 20:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-03-01 15:00,USD,High,ISM Manufacturing PMI,ff
+2023-03-03 15:00,USD,High,ISM Services PMI,ff
+2023-03-07 15:00,USD,High,Fed Chair Powell Testifies,ff
+2023-03-07 20:30,USD,High,Fed Chair Powell Testifies,ff
+2023-03-07 20:30,USD,High,JOLTS Job Openings,ff
+2023-03-08 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-03-09 20:30,GBP,High,GDP m/m,ff
+2023-03-09 20:30,USD,High,Average Hourly Earnings m/m,ff
+2023-03-09 20:30,USD,High,Non-Farm Employment Change,ff
+2023-03-09 20:30,USD,High,Unemployment Rate,ff
+2023-03-10 02:31,JPY,High,Monetary Policy Statement,ff
+2023-03-10 06:30,JPY,High,BOJ Press Conference,ff
+2023-03-12 22:20,USD,High,Fed Announcement,ff
+2023-03-13 20:30,USD,High,CPI m/m,ff
+2023-03-13 20:30,USD,High,CPI y/y,ff
+2023-03-13 20:30,USD,High,Core CPI m/m,ff
+2023-03-14 07:00,GBP,High,Claimant Count Change,ff
+2023-03-14 20:30,USD,High,Core PPI m/m,ff
+2023-03-14 20:30,USD,High,Core Retail Sales m/m,ff
+2023-03-14 20:30,USD,High,Empire State Manufacturing Index,ff
+2023-03-14 20:30,USD,High,PPI m/m,ff
+2023-03-14 20:30,USD,High,Retail Sales m/m,ff
+2023-03-15 12:30,GBP,High,Annual Budget Release,ff
+2023-03-15 20:30,EUR,High,Monetary Policy Statement,ff
+2023-03-15 20:30,USD,High,Unemployment Claims,ff
+2023-03-16 13:15,EUR,High,Main Refinancing Rate,ff
+2023-03-16 13:45,EUR,High,ECB Press Conference,ff
+2023-03-17 14:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-03-19 21:00,USD,High,Fed Announcement,ff
+2023-03-21 19:30,USD,High,FOMC Economic Projections,ff
+2023-03-21 19:30,USD,High,FOMC Statement,ff
+2023-03-22 06:00,GBP,High,CPI y/y,ff
+2023-03-22 17:00,USD,High,Federal Funds Rate,ff
+2023-03-22 17:30,USD,High,FOMC Press Conference,ff
+2023-03-22 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-03-22 19:30,GBP,High,Official Bank Rate,ff
+2023-03-23 11:00,GBP,High,Monetary Policy Summary,ff
+2023-03-23 11:30,USD,High,Unemployment Claims,ff
+2023-03-23 13:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-03-23 19:30,EUR,High,French Flash Services PMI,ff
+2023-03-23 19:30,EUR,High,German Flash Services PMI,ff
+2023-03-23 19:30,GBP,High,Flash Services PMI,ff
+2023-03-23 19:30,USD,High,Flash Services PMI,ff
+2023-03-24 07:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-03-24 07:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-03-24 08:30,GBP,High,Flash Manufacturing PMI,ff
+2023-03-24 12:45,USD,High,Flash Manufacturing PMI,ff
+2023-03-24 19:29,EUR,High,Euro Summit,ff
+2023-03-27 16:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-03-28 07:45,GBP,High,BOE Gov Bailey Speaks,ff
+2023-03-28 13:00,USD,High,CB Consumer Confidence,ff
+2023-03-29 19:30,USD,High,Unemployment Claims,ff
+2023-03-30 11:30,USD,High,Final GDP q/q,ff
+2023-03-30 19:29,EUR,High,German Prelim CPI m/m,ff
+2023-03-30 19:30,USD,High,Core PCE Price Index m/m,ff
+2023-04-03 13:00,USD,High,ISM Manufacturing PMI,ff
+2023-04-04 13:00,USD,High,JOLTS Job Openings,ff
+2023-04-05 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-04-05 13:00,USD,High,ISM Services PMI,ff
+2023-04-05 19:30,USD,High,Unemployment Claims,ff
+2023-04-06 19:30,USD,High,Non-Farm Employment Change,ff
+2023-04-06 19:30,USD,High,Unemployment Rate,ff
+2023-04-07 11:30,USD,High,Average Hourly Earnings m/m,ff
+2023-04-11 19:30,USD,High,CPI m/m,ff
+2023-04-11 19:30,USD,High,CPI y/y,ff
+2023-04-12 11:30,USD,High,Core CPI m/m,ff
+2023-04-12 12:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-04-12 17:00,USD,High,FOMC Meeting Minutes,ff
+2023-04-12 18:15,GBP,High,BOE Gov Bailey Speaks,ff
+2023-04-12 19:30,GBP,High,GDP m/m,ff
+2023-04-12 19:30,USD,High,PPI m/m,ff
+2023-04-12 19:30,USD,High,Unemployment Claims,ff
+2023-04-13 11:30,USD,High,Core PPI m/m,ff
+2023-04-13 19:30,USD,High,Core Retail Sales m/m,ff
+2023-04-13 19:30,USD,High,Retail Sales m/m,ff
+2023-04-14 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-04-16 19:30,USD,High,Empire State Manufacturing Index,ff
+2023-04-18 05:00,GBP,High,Claimant Count Change,ff
+2023-04-19 05:00,GBP,High,CPI y/y,ff
+2023-04-20 11:30,USD,High,Unemployment Claims,ff
+2023-04-20 19:30,EUR,High,French Flash Services PMI,ff
+2023-04-20 19:30,EUR,High,German Flash Services PMI,ff
+2023-04-20 19:30,GBP,High,Flash Services PMI,ff
+2023-04-20 19:30,USD,High,Flash Services PMI,ff
+2023-04-21 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-04-21 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-04-21 07:30,GBP,High,Flash Manufacturing PMI,ff
+2023-04-21 12:45,USD,High,Flash Manufacturing PMI,ff
+2023-04-25 13:00,USD,High,CB Consumer Confidence,ff
+2023-04-26 19:30,USD,High,Unemployment Claims,ff
+2023-04-27 11:30,USD,High,Advance GDP q/q,ff
+2023-04-27 19:30,JPY,High,BOJ Press Conference,ff
+2023-04-27 19:30,JPY,High,Monetary Policy Statement,ff
+2023-04-27 19:30,USD,High,Core PCE Price Index m/m,ff
+2023-04-27 19:30,USD,High,Employment Cost Index q/q,ff
+2023-04-27 22:30,JPY,High,Tokyo Core CPI y/y,ff
+2023-04-28 03:00,JPY,High,BOJ Outlook Report,ff
+2023-04-28 19:29,EUR,High,German Prelim CPI m/m,ff
+2023-05-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2023-05-02 13:00,USD,High,JOLTS Job Openings,ff
+2023-05-02 19:30,USD,High,FOMC Statement,ff
+2023-05-03 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-05-03 13:00,USD,High,ISM Services PMI,ff
+2023-05-03 17:00,USD,High,Federal Funds Rate,ff
+2023-05-03 17:30,USD,High,FOMC Press Conference,ff
+2023-05-03 19:30,EUR,High,Monetary Policy Statement,ff
+2023-05-03 19:30,USD,High,Unemployment Claims,ff
+2023-05-04 11:15,EUR,High,Main Refinancing Rate,ff
+2023-05-04 11:45,EUR,High,ECB Press Conference,ff
+2023-05-04 19:30,USD,High,Average Hourly Earnings m/m,ff
+2023-05-04 19:30,USD,High,Non-Farm Employment Change,ff
+2023-05-04 19:30,USD,High,Unemployment Rate,ff
+2023-05-09 19:30,USD,High,CPI m/m,ff
+2023-05-09 19:30,USD,High,CPI y/y,ff
+2023-05-09 19:30,USD,High,Core CPI m/m,ff
+2023-05-10 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-05-10 19:30,GBP,High,Monetary Policy Summary,ff
+2023-05-10 19:30,GBP,High,Official Bank Rate,ff
+2023-05-10 19:30,USD,High,PPI m/m,ff
+2023-05-10 19:30,USD,High,Unemployment Claims,ff
+2023-05-11 10:00,GBP,High,BOE Monetary Policy Report,ff
+2023-05-11 10:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-05-11 11:30,USD,High,Core PPI m/m,ff
+2023-05-12 05:00,GBP,High,GDP m/m,ff
+2023-05-12 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-05-15 11:30,USD,High,Empire State Manufacturing Index,ff
+2023-05-15 19:30,USD,High,Core Retail Sales m/m,ff
+2023-05-15 19:30,USD,High,Retail Sales m/m,ff
+2023-05-16 05:00,GBP,High,Claimant Count Change,ff
+2023-05-17 08:50,GBP,High,BOE Gov Bailey Speaks,ff
+2023-05-17 19:30,USD,High,Unemployment Claims,ff
+2023-05-19 14:00,USD,High,Fed Chair Powell Speaks,ff
+2023-05-22 19:30,EUR,High,French Flash Services PMI,ff
+2023-05-22 19:30,EUR,High,German Flash Services PMI,ff
+2023-05-22 19:30,GBP,High,Flash Services PMI,ff
+2023-05-22 19:30,USD,High,Flash Services PMI,ff
+2023-05-23 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-05-23 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-05-23 07:30,GBP,High,Flash Manufacturing PMI,ff
+2023-05-23 12:45,USD,High,Flash Manufacturing PMI,ff
+2023-05-24 05:00,GBP,High,CPI y/y,ff
+2023-05-24 08:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-05-24 12:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-05-24 17:00,USD,High,FOMC Meeting Minutes,ff
+2023-05-24 19:30,USD,High,Unemployment Claims,ff
+2023-05-25 11:30,USD,High,Prelim GDP q/q,ff
+2023-05-26 11:30,USD,High,Core PCE Price Index m/m,ff
+2023-05-30 13:00,USD,High,CB Consumer Confidence,ff
+2023-05-31 13:00,USD,High,JOLTS Job Openings,ff
+2023-05-31 19:29,EUR,High,German Prelim CPI m/m,ff
+2023-06-01 08:00,EUR,High,CPI Flash Estimate y/y,ff
+2023-06-01 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-06-01 11:30,USD,High,Unemployment Claims,ff
+2023-06-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2023-06-01 19:30,USD,High,Non-Farm Employment Change,ff
+2023-06-01 19:30,USD,High,Unemployment Rate,ff
+2023-06-02 11:30,USD,High,Average Hourly Earnings m/m,ff
+2023-06-04 19:30,USD,High,ISM Services PMI,ff
+2023-06-08 11:30,USD,High,Unemployment Claims,ff
+2023-06-12 19:30,GBP,High,Claimant Count Change,ff
+2023-06-12 19:30,USD,High,CPI m/m,ff
+2023-06-12 19:30,USD,High,CPI y/y,ff
+2023-06-13 11:30,USD,High,Core CPI m/m,ff
+2023-06-13 13:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-06-13 19:30,GBP,High,GDP m/m,ff
+2023-06-13 19:30,USD,High,FOMC Economic Projections,ff
+2023-06-13 19:30,USD,High,FOMC Statement,ff
+2023-06-13 19:30,USD,High,PPI m/m,ff
+2023-06-14 11:30,USD,High,Core PPI m/m,ff
+2023-06-14 17:00,USD,High,Federal Funds Rate,ff
+2023-06-14 17:30,USD,High,FOMC Press Conference,ff
+2023-06-14 19:30,EUR,High,Monetary Policy Statement,ff
+2023-06-14 19:30,USD,High,Core Retail Sales m/m,ff
+2023-06-14 19:30,USD,High,Empire State Manufacturing Index,ff
+2023-06-14 19:30,USD,High,Retail Sales m/m,ff
+2023-06-14 19:30,USD,High,Unemployment Claims,ff
+2023-06-15 11:15,EUR,High,Main Refinancing Rate,ff
+2023-06-15 11:45,EUR,High,ECB Press Conference,ff
+2023-06-16 01:47,JPY,High,Monetary Policy Statement,ff
+2023-06-16 05:30,JPY,High,BOJ Press Conference,ff
+2023-06-16 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-06-16 17:00,USD,High,Treasury Currency Report,ff
+2023-06-21 05:02,GBP,High,CPI y/y,ff
+2023-06-21 13:00,USD,High,Fed Chair Powell Testifies,ff
+2023-06-21 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-06-21 19:30,GBP,High,Official Bank Rate,ff
+2023-06-21 19:30,USD,High,Fed Chair Powell Testifies,ff
+2023-06-22 10:00,GBP,High,Monetary Policy Summary,ff
+2023-06-22 10:15,GBP,High,BOE Gov Bailey Speaks,ff
+2023-06-22 11:30,USD,High,Unemployment Claims,ff
+2023-06-22 19:30,EUR,High,French Flash Services PMI,ff
+2023-06-22 19:30,EUR,High,German Flash Services PMI,ff
+2023-06-22 19:30,GBP,High,Flash Services PMI,ff
+2023-06-22 19:30,USD,High,Flash Services PMI,ff
+2023-06-23 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-06-23 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-06-23 07:30,GBP,High,Flash Manufacturing PMI,ff
+2023-06-23 12:45,USD,High,Flash Manufacturing PMI,ff
+2023-06-27 13:00,USD,High,CB Consumer Confidence,ff
+2023-06-27 19:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-06-27 19:30,JPY,High,BOJ Gov Ueda Speaks,ff
+2023-06-27 19:30,USD,High,Fed Chair Powell Speaks,ff
+2023-06-29 05:30,USD,High,Fed Chair Powell Speaks,ff
+2023-06-29 11:30,USD,High,Final GDP q/q,ff
+2023-06-29 11:32,USD,High,Unemployment Claims,ff
+2023-06-29 19:29,EUR,High,German Prelim CPI m/m,ff
+2023-06-29 19:30,USD,High,Core PCE Price Index m/m,ff
+2023-07-03 13:00,USD,High,ISM Manufacturing PMI,ff
+2023-07-05 17:00,USD,High,FOMC Meeting Minutes,ff
+2023-07-05 19:30,USD,High,JOLTS Job Openings,ff
+2023-07-05 19:30,USD,High,Unemployment Claims,ff
+2023-07-06 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-07-06 13:00,USD,High,ISM Services PMI,ff
+2023-07-06 19:30,USD,High,Average Hourly Earnings m/m,ff
+2023-07-06 19:30,USD,High,Non-Farm Employment Change,ff
+2023-07-06 19:30,USD,High,Unemployment Rate,ff
+2023-07-09 06:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-07-10 14:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-07-10 19:30,GBP,High,Claimant Count Change,ff
+2023-07-11 19:30,USD,High,CPI m/m,ff
+2023-07-11 19:30,USD,High,CPI y/y,ff
+2023-07-12 07:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-07-12 11:30,USD,High,Core CPI m/m,ff
+2023-07-12 19:30,USD,High,PPI m/m,ff
+2023-07-12 19:30,USD,High,Unemployment Claims,ff
+2023-07-13 05:00,GBP,High,GDP m/m,ff
+2023-07-13 11:30,USD,High,Core PPI m/m,ff
+2023-07-14 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-07-16 19:30,USD,High,Empire State Manufacturing Index,ff
+2023-07-17 19:30,USD,High,Core Retail Sales m/m,ff
+2023-07-17 19:30,USD,High,Retail Sales m/m,ff
+2023-07-19 05:00,GBP,High,CPI y/y,ff
+2023-07-19 11:30,USD,High,Housing Starts,ff
+2023-07-20 11:30,USD,High,Unemployment Claims,ff
+2023-07-23 19:30,EUR,High,French Flash Services PMI,ff
+2023-07-23 19:30,EUR,High,German Flash Services PMI,ff
+2023-07-23 19:30,GBP,High,Flash Services PMI,ff
+2023-07-23 19:30,USD,High,Flash Services PMI,ff
+2023-07-24 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-07-24 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-07-24 07:30,GBP,High,Flash Manufacturing PMI,ff
+2023-07-24 12:45,USD,High,Flash Manufacturing PMI,ff
+2023-07-25 13:00,USD,High,CB Consumer Confidence,ff
+2023-07-25 19:30,USD,High,FOMC Statement,ff
+2023-07-26 17:00,USD,High,Federal Funds Rate,ff
+2023-07-26 17:30,USD,High,FOMC Press Conference,ff
+2023-07-26 19:30,EUR,High,Monetary Policy Statement,ff
+2023-07-26 19:30,USD,High,Unemployment Claims,ff
+2023-07-27 11:15,EUR,High,Main Refinancing Rate,ff
+2023-07-27 11:30,USD,High,Advance GDP q/q,ff
+2023-07-27 11:45,EUR,High,ECB Press Conference,ff
+2023-07-27 19:30,JPY,High,BOJ Press Conference,ff
+2023-07-27 19:30,JPY,High,Monetary Policy Statement,ff
+2023-07-27 19:30,USD,High,Core PCE Price Index m/m,ff
+2023-07-27 19:30,USD,High,Employment Cost Index q/q,ff
+2023-07-28 02:28,JPY,High,BOJ Outlook Report,ff
+2023-07-28 13:00,USD,High,Revised UoM Consumer Sentiment,ff
+2023-07-28 19:29,EUR,High,German Prelim CPI m/m,ff
+2023-07-31 19:30,USD,High,JOLTS Job Openings,ff
+2023-08-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2023-08-02 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-08-02 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-08-02 19:30,GBP,High,Monetary Policy Summary,ff
+2023-08-02 19:30,GBP,High,Official Bank Rate,ff
+2023-08-03 10:00,GBP,High,BOE Monetary Policy Report,ff
+2023-08-03 10:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-08-03 11:30,USD,High,Unemployment Claims,ff
+2023-08-03 13:00,USD,High,ISM Services PMI,ff
+2023-08-03 19:30,USD,High,Average Hourly Earnings m/m,ff
+2023-08-03 19:30,USD,High,Non-Farm Employment Change,ff
+2023-08-03 19:30,USD,High,Unemployment Rate,ff
+2023-08-09 19:30,USD,High,CPI m/m,ff
+2023-08-09 19:30,USD,High,CPI y/y,ff
+2023-08-09 19:30,USD,High,Unemployment Claims,ff
+2023-08-10 11:30,USD,High,Core CPI m/m,ff
+2023-08-10 19:30,USD,High,PPI m/m,ff
+2023-08-11 05:00,GBP,High,GDP m/m,ff
+2023-08-11 11:30,USD,High,Core PPI m/m,ff
+2023-08-11 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-08-14 19:30,USD,High,Core Retail Sales m/m,ff
+2023-08-14 19:30,USD,High,Empire State Manufacturing Index,ff
+2023-08-14 19:30,USD,High,Retail Sales m/m,ff
+2023-08-15 05:00,GBP,High,Claimant Count Change,ff
+2023-08-16 05:00,GBP,High,CPI y/y,ff
+2023-08-16 17:00,USD,High,FOMC Meeting Minutes,ff
+2023-08-16 19:30,USD,High,Unemployment Claims,ff
+2023-08-22 19:30,EUR,High,French Flash Services PMI,ff
+2023-08-22 19:30,EUR,High,German Flash Services PMI,ff
+2023-08-22 19:30,GBP,High,Flash Services PMI,ff
+2023-08-22 19:30,USD,High,Flash Services PMI,ff
+2023-08-23 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-08-23 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-08-23 07:30,GBP,High,Flash Manufacturing PMI,ff
+2023-08-23 12:45,USD,High,Flash Manufacturing PMI,ff
+2023-08-23 19:30,USD,High,Unemployment Claims,ff
+2023-08-25 07:00,EUR,High,German ifo Business Climate,ff
+2023-08-25 13:00,USD,High,Revised UoM Consumer Sentiment,ff
+2023-08-25 13:05,USD,High,Fed Chair Powell Speaks,ff
+2023-08-25 18:00,EUR,High,ECB President Lagarde Speaks,ff
+2023-08-28 19:30,USD,High,JOLTS Job Openings,ff
+2023-08-29 12:00,USD,High,S&P/CS Composite-20 HPI y/y,ff
+2023-08-29 13:00,USD,High,CB Consumer Confidence,ff
+2023-08-29 19:30,EUR,High,Spanish Flash CPI y/y,ff
+2023-08-30 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-08-30 11:30,USD,High,Prelim GDP q/q,ff
+2023-08-30 19:29,EUR,High,German Prelim CPI m/m,ff
+2023-08-30 19:30,USD,High,Core PCE Price Index m/m,ff
+2023-08-30 19:30,USD,High,Unemployment Claims,ff
+2023-08-31 19:30,USD,High,Average Hourly Earnings m/m,ff
+2023-08-31 19:30,USD,High,Non-Farm Employment Change,ff
+2023-08-31 19:30,USD,High,Unemployment Rate,ff
+2023-09-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2023-09-05 19:30,USD,High,ISM Services PMI,ff
+2023-09-06 19:30,USD,High,Unemployment Claims,ff
+2023-09-11 19:30,GBP,High,Claimant Count Change,ff
+2023-09-12 19:30,USD,High,CPI m/m,ff
+2023-09-12 19:30,USD,High,CPI y/y,ff
+2023-09-13 05:00,GBP,High,GDP m/m,ff
+2023-09-13 11:30,USD,High,Core CPI m/m,ff
+2023-09-13 19:30,EUR,High,Monetary Policy Statement,ff
+2023-09-13 19:30,USD,High,Core PPI m/m,ff
+2023-09-13 19:30,USD,High,Core Retail Sales m/m,ff
+2023-09-13 19:30,USD,High,PPI m/m,ff
+2023-09-13 19:30,USD,High,Retail Sales m/m,ff
+2023-09-13 19:30,USD,High,Unemployment Claims,ff
+2023-09-14 11:15,EUR,High,Main Refinancing Rate,ff
+2023-09-14 11:45,EUR,High,ECB Press Conference,ff
+2023-09-14 19:30,USD,High,Empire State Manufacturing Index,ff
+2023-09-15 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-09-19 19:30,GBP,High,CPI y/y,ff
+2023-09-19 19:30,USD,High,FOMC Economic Projections,ff
+2023-09-19 19:30,USD,High,FOMC Statement,ff
+2023-09-20 17:00,USD,High,Federal Funds Rate,ff
+2023-09-20 17:30,USD,High,FOMC Press Conference,ff
+2023-09-20 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-09-20 19:30,GBP,High,Official Bank Rate,ff
+2023-09-20 19:30,USD,High,Unemployment Claims,ff
+2023-09-21 10:00,GBP,High,Monetary Policy Summary,ff
+2023-09-21 20:30,EUR,High,French Flash Services PMI,ff
+2023-09-21 20:30,EUR,High,German Flash Services PMI,ff
+2023-09-21 20:30,GBP,High,Flash Services PMI,ff
+2023-09-21 20:30,USD,High,Flash Services PMI,ff
+2023-09-22 02:52,JPY,High,Monetary Policy Statement,ff
+2023-09-22 06:00,GBP,High,Retail Sales m/m,ff
+2023-09-22 06:30,JPY,High,BOJ Press Conference,ff
+2023-09-22 07:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-09-22 07:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-09-22 08:30,GBP,High,Flash Manufacturing PMI,ff
+2023-09-22 13:45,USD,High,Flash Manufacturing PMI,ff
+2023-09-25 05:35,JPY,High,BOJ Gov Ueda Speaks,ff
+2023-09-25 08:00,EUR,High,German ifo Business Climate,ff
+2023-09-26 14:00,USD,High,CB Consumer Confidence,ff
+2023-09-27 20:30,USD,High,Unemployment Claims,ff
+2023-09-28 07:00,EUR,High,Spanish Flash CPI y/y,ff
+2023-09-28 12:30,USD,High,Final GDP q/q,ff
+2023-09-28 20:00,USD,High,Fed Chair Powell Speaks,ff
+2023-09-28 20:29,EUR,High,German Prelim CPI m/m,ff
+2023-09-28 20:30,USD,High,Core PCE Price Index m/m,ff
+2023-09-29 14:00,USD,High,Revised UoM Consumer Sentiment,ff
+2023-09-30 06:01,JPY,High,BOJ Gov Ueda Speaks,ff
+2023-10-01 20:30,USD,High,Fed Chair Powell Speaks,ff
+2023-10-02 14:00,USD,High,ISM Manufacturing PMI,ff
+2023-10-03 14:00,USD,High,JOLTS Job Openings,ff
+2023-10-04 12:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-10-04 14:00,USD,High,ISM Services PMI,ff
+2023-10-04 20:30,USD,High,Unemployment Claims,ff
+2023-10-05 20:30,USD,High,Average Hourly Earnings m/m,ff
+2023-10-05 20:30,USD,High,Non-Farm Employment Change,ff
+2023-10-05 20:30,USD,High,Unemployment Rate,ff
+2023-10-10 20:30,USD,High,Core PPI m/m,ff
+2023-10-10 20:30,USD,High,PPI m/m,ff
+2023-10-11 18:00,USD,High,FOMC Meeting Minutes,ff
+2023-10-11 20:30,USD,High,CPI m/m,ff
+2023-10-11 20:30,USD,High,CPI y/y,ff
+2023-10-11 20:30,USD,High,Unemployment Claims,ff
+2023-10-12 06:00,GBP,High,GDP m/m,ff
+2023-10-12 12:30,USD,High,Core CPI m/m,ff
+2023-10-13 08:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-10-13 14:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-10-14 15:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-10-15 20:30,USD,High,Empire State Manufacturing Index,ff
+2023-10-16 20:30,USD,High,Core Retail Sales m/m,ff
+2023-10-16 20:30,USD,High,Retail Sales m/m,ff
+2023-10-17 06:00,GBP,High,Average Earnings Index 3m/y,ff
+2023-10-18 06:00,GBP,High,CPI y/y,ff
+2023-10-18 20:30,USD,High,Unemployment Claims,ff
+2023-10-19 16:00,USD,High,Fed Chair Powell Speaks,ff
+2023-10-19 20:30,GBP,High,Retail Sales m/m,ff
+2023-10-23 20:30,EUR,High,French Flash Services PMI,ff
+2023-10-23 20:30,EUR,High,German Flash Services PMI,ff
+2023-10-23 20:30,GBP,High,Claimant Count Change,ff
+2023-10-23 20:30,GBP,High,Flash Services PMI,ff
+2023-10-23 20:30,USD,High,Flash Services PMI,ff
+2023-10-24 07:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-10-24 07:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-10-24 08:30,GBP,High,Flash Manufacturing PMI,ff
+2023-10-24 13:45,USD,High,Flash Manufacturing PMI,ff
+2023-10-24 20:30,EUR,High,German ifo Business Climate,ff
+2023-10-25 20:30,EUR,High,Monetary Policy Statement,ff
+2023-10-25 20:30,USD,High,Unemployment Claims,ff
+2023-10-25 20:35,USD,High,Fed Chair Powell Speaks,ff
+2023-10-26 12:15,EUR,High,Main Refinancing Rate,ff
+2023-10-26 12:30,USD,High,Advance GDP q/q,ff
+2023-10-26 12:45,EUR,High,ECB Press Conference,ff
+2023-10-27 12:30,USD,High,Core PCE Price Index m/m,ff
+2023-10-27 14:00,USD,High,Revised UoM Consumer Sentiment,ff
+2023-10-27 20:29,EUR,High,Euro Summit,ff
+2023-10-29 20:30,EUR,High,Spanish Flash CPI y/y,ff
+2023-10-30 20:29,EUR,High,German Prelim CPI m/m,ff
+2023-10-30 20:30,JPY,High,BOJ Policy Rate,ff
+2023-10-30 20:30,JPY,High,Monetary Policy Statement,ff
+2023-10-30 20:30,USD,High,Employment Cost Index q/q,ff
+2023-10-31 03:28,JPY,High,BOJ Outlook Report,ff
+2023-10-31 06:40,JPY,High,BOJ Press Conference,ff
+2023-10-31 14:00,USD,High,CB Consumer Confidence,ff
+2023-10-31 20:30,USD,High,FOMC Statement,ff
+2023-10-31 20:30,USD,High,JOLTS Job Openings,ff
+2023-11-01 12:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-11-01 14:00,USD,High,ISM Manufacturing PMI,ff
+2023-11-01 18:00,USD,High,Federal Funds Rate,ff
+2023-11-01 18:30,USD,High,FOMC Press Conference,ff
+2023-11-01 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-11-01 20:30,GBP,High,Monetary Policy Summary,ff
+2023-11-01 20:30,GBP,High,Official Bank Rate,ff
+2023-11-01 20:30,USD,High,Unemployment Claims,ff
+2023-11-02 12:00,GBP,High,BOE Monetary Policy Report,ff
+2023-11-02 12:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-11-02 20:30,USD,High,Average Hourly Earnings m/m,ff
+2023-11-02 20:30,USD,High,Non-Farm Employment Change,ff
+2023-11-02 20:30,USD,High,Unemployment Rate,ff
+2023-11-03 14:00,USD,High,ISM Services PMI,ff
+2023-11-06 01:05,JPY,High,BOJ Gov Ueda Speaks,ff
+2023-11-07 21:00,USD,High,Treasury Currency Report,ff
+2023-11-08 09:30,GBP,High,BOE Gov Bailey Speaks,ff
+2023-11-08 14:15,USD,High,Fed Chair Powell Speaks,ff
+2023-11-09 13:30,USD,High,Unemployment Claims,ff
+2023-11-09 19:00,USD,High,Fed Chair Powell Speaks,ff
+2023-11-10 07:00,GBP,High,GDP m/m,ff
+2023-11-10 15:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-11-13 20:30,USD,High,CPI m/m,ff
+2023-11-13 20:30,USD,High,CPI y/y,ff
+2023-11-14 07:00,GBP,High,Claimant Count Change,ff
+2023-11-14 13:30,USD,High,Core CPI m/m,ff
+2023-11-14 20:30,GBP,High,CPI y/y,ff
+2023-11-14 20:30,USD,High,Core PPI m/m,ff
+2023-11-14 20:30,USD,High,Core Retail Sales m/m,ff
+2023-11-14 20:30,USD,High,Empire State Manufacturing Index,ff
+2023-11-14 20:30,USD,High,PPI m/m,ff
+2023-11-14 20:30,USD,High,Retail Sales m/m,ff
+2023-11-16 13:30,USD,High,Unemployment Claims,ff
+2023-11-17 07:00,GBP,High,Retail Sales m/m,ff
+2023-11-20 18:45,GBP,High,BOE Gov Bailey Speaks,ff
+2023-11-21 19:00,USD,High,FOMC Meeting Minutes,ff
+2023-11-21 20:30,USD,High,Revised UoM Consumer Sentiment,ff
+2023-11-22 13:30,USD,High,Unemployment Claims,ff
+2023-11-22 20:30,EUR,High,French Flash Services PMI,ff
+2023-11-22 20:30,EUR,High,German Flash Services PMI,ff
+2023-11-22 20:30,GBP,High,Flash Services PMI,ff
+2023-11-23 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-11-23 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-11-23 09:30,GBP,High,Flash Manufacturing PMI,ff
+2023-11-23 20:30,USD,High,Flash Services PMI,ff
+2023-11-24 14:45,USD,High,Flash Manufacturing PMI,ff
+2023-11-28 15:00,USD,High,CB Consumer Confidence,ff
+2023-11-28 20:30,USD,High,Prelim GDP q/q,ff
+2023-11-29 08:00,EUR,High,Spanish Flash CPI y/y,ff
+2023-11-29 15:05,GBP,High,BOE Gov Bailey Speaks,ff
+2023-11-29 20:29,EUR,High,German Prelim CPI m/m,ff
+2023-11-29 20:30,USD,High,Core PCE Price Index m/m,ff
+2023-11-29 20:30,USD,High,Unemployment Claims,ff
+2023-12-01 15:00,USD,High,ISM Manufacturing PMI,ff
+2023-12-01 16:00,USD,High,Fed Chair Powell Speaks,ff
+2023-12-01 19:00,USD,High,Fed Chair Powell Speaks,ff
+2023-12-04 20:30,USD,High,JOLTS Job Openings,ff
+2023-12-05 15:00,USD,High,ISM Services PMI,ff
+2023-12-06 11:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-12-06 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2023-12-06 20:30,USD,High,Unemployment Claims,ff
+2023-12-07 20:30,USD,High,Average Hourly Earnings m/m,ff
+2023-12-07 20:30,USD,High,Non-Farm Employment Change,ff
+2023-12-07 20:30,USD,High,Unemployment Rate,ff
+2023-12-08 15:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2023-12-11 20:30,GBP,High,Claimant Count Change,ff
+2023-12-11 20:30,USD,High,CPI m/m,ff
+2023-12-11 20:30,USD,High,CPI y/y,ff
+2023-12-12 13:30,USD,High,Core CPI m/m,ff
+2023-12-12 20:30,USD,High,FOMC Economic Projections,ff
+2023-12-12 20:30,USD,High,FOMC Statement,ff
+2023-12-12 20:30,USD,High,PPI m/m,ff
+2023-12-13 07:00,GBP,High,GDP m/m,ff
+2023-12-13 13:30,USD,High,Core PPI m/m,ff
+2023-12-13 19:00,USD,High,Federal Funds Rate,ff
+2023-12-13 19:30,USD,High,FOMC Press Conference,ff
+2023-12-13 20:30,EUR,High,Monetary Policy Statement,ff
+2023-12-13 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2023-12-13 20:30,GBP,High,Official Bank Rate,ff
+2023-12-13 20:30,USD,High,Core Retail Sales m/m,ff
+2023-12-13 20:30,USD,High,Retail Sales m/m,ff
+2023-12-13 20:30,USD,High,Unemployment Claims,ff
+2023-12-14 12:00,GBP,High,Monetary Policy Summary,ff
+2023-12-14 13:00,GBP,High,BOE Gov Bailey Speaks,ff
+2023-12-14 13:15,EUR,High,Main Refinancing Rate,ff
+2023-12-14 13:45,EUR,High,ECB Press Conference,ff
+2023-12-14 20:30,EUR,High,French Flash Services PMI,ff
+2023-12-14 20:30,EUR,High,German Flash Services PMI,ff
+2023-12-14 20:30,GBP,High,Flash Services PMI,ff
+2023-12-14 20:30,USD,High,Empire State Manufacturing Index,ff
+2023-12-14 20:30,USD,High,Flash Services PMI,ff
+2023-12-15 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2023-12-15 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2023-12-15 09:30,GBP,High,Flash Manufacturing PMI,ff
+2023-12-15 14:45,USD,High,Flash Manufacturing PMI,ff
+2023-12-19 02:49,JPY,High,Monetary Policy Statement,ff
+2023-12-19 06:30,JPY,High,BOJ Press Conference,ff
+2023-12-19 20:30,GBP,High,CPI y/y,ff
+2023-12-19 20:30,USD,High,CB Consumer Confidence,ff
+2023-12-20 20:30,USD,High,Final GDP q/q,ff
+2023-12-20 20:30,USD,High,Unemployment Claims,ff
+2023-12-21 20:30,GBP,High,Retail Sales m/m,ff
+2023-12-21 20:30,USD,High,Core PCE Price Index m/m,ff
+2023-12-22 15:00,USD,High,Revised UoM Consumer Sentiment,ff
+2024-01-02 20:30,USD,High,JOLTS Job Openings,ff
+2024-01-03 15:00,USD,High,ISM Manufacturing PMI,ff
+2024-01-03 19:00,USD,High,FOMC Meeting Minutes,ff
+2024-01-04 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-01-04 13:30,USD,High,Unemployment Claims,ff
+2024-01-04 20:29,EUR,High,German Prelim CPI m/m,ff
+2024-01-04 20:30,USD,High,Average Hourly Earnings m/m,ff
+2024-01-04 20:30,USD,High,ISM Services PMI,ff
+2024-01-04 20:30,USD,High,Non-Farm Employment Change,ff
+2024-01-04 20:30,USD,High,Unemployment Rate,ff
+2024-01-10 14:15,GBP,High,BOE Gov Bailey Speaks,ff
+2024-01-10 20:30,USD,High,CPI m/m,ff
+2024-01-10 20:30,USD,High,CPI y/y,ff
+2024-01-10 20:30,USD,High,Unemployment Claims,ff
+2024-01-11 13:30,USD,High,Core CPI m/m,ff
+2024-01-11 20:30,USD,High,PPI m/m,ff
+2024-01-12 07:00,GBP,High,GDP m/m,ff
+2024-01-12 13:30,USD,High,Core PPI m/m,ff
+2024-01-15 20:30,GBP,High,Claimant Count Change,ff
+2024-01-15 20:30,USD,High,Empire State Manufacturing Index,ff
+2024-01-16 15:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-01-16 20:30,USD,High,Core Retail Sales m/m,ff
+2024-01-16 20:30,USD,High,Retail Sales m/m,ff
+2024-01-17 07:00,GBP,High,CPI y/y,ff
+2024-01-18 13:30,USD,High,Unemployment Claims,ff
+2024-01-18 20:30,GBP,High,Retail Sales m/m,ff
+2024-01-19 15:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2024-01-22 20:30,JPY,High,Monetary Policy Statement,ff
+2024-01-23 03:09,JPY,High,BOJ Outlook Report,ff
+2024-01-23 06:30,JPY,High,BOJ Press Conference,ff
+2024-01-23 20:30,EUR,High,French Flash Services PMI,ff
+2024-01-23 20:30,EUR,High,German Flash Services PMI,ff
+2024-01-23 20:30,GBP,High,Flash Services PMI,ff
+2024-01-23 20:30,USD,High,Flash Manufacturing PMI,ff
+2024-01-23 20:30,USD,High,Flash Services PMI,ff
+2024-01-24 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-01-24 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-01-24 09:30,GBP,High,Flash Manufacturing PMI,ff
+2024-01-24 20:30,EUR,High,Monetary Policy Statement,ff
+2024-01-24 20:30,USD,High,Unemployment Claims,ff
+2024-01-25 13:15,EUR,High,Main Refinancing Rate,ff
+2024-01-25 13:30,USD,High,Advance GDP q/q,ff
+2024-01-25 13:45,EUR,High,ECB Press Conference,ff
+2024-01-26 13:30,USD,High,Core PCE Price Index m/m,ff
+2024-01-29 20:30,USD,High,JOLTS Job Openings,ff
+2024-01-30 15:00,USD,High,CB Consumer Confidence,ff
+2024-01-30 20:30,USD,High,Employment Cost Index q/q,ff
+2024-01-30 20:30,USD,High,FOMC Statement,ff
+2024-01-31 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-01-31 19:00,USD,High,Federal Funds Rate,ff
+2024-01-31 19:30,USD,High,FOMC Press Conference,ff
+2024-01-31 20:29,EUR,High,German Prelim CPI m/m,ff
+2024-01-31 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-01-31 20:30,GBP,High,Monetary Policy Summary,ff
+2024-01-31 20:30,GBP,High,Official Bank Rate,ff
+2024-02-01 12:00,GBP,High,BOE Monetary Policy Report,ff
+2024-02-01 12:30,GBP,High,BOE Gov Bailey Speaks,ff
+2024-02-01 13:30,USD,High,Unemployment Claims,ff
+2024-02-01 15:00,USD,High,ISM Manufacturing PMI,ff
+2024-02-01 20:30,USD,High,Non-Farm Employment Change,ff
+2024-02-01 20:30,USD,High,Unemployment Rate,ff
+2024-02-02 13:30,USD,High,Average Hourly Earnings m/m,ff
+2024-02-02 15:00,USD,High,Revised UoM Consumer Sentiment,ff
+2024-02-04 20:30,USD,High,Fed Chair Powell Speaks,ff
+2024-02-05 15:00,USD,High,ISM Services PMI,ff
+2024-02-08 13:30,USD,High,Unemployment Claims,ff
+2024-02-12 18:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-02-12 20:30,USD,High,CPI m/m,ff
+2024-02-12 20:30,USD,High,CPI y/y,ff
+2024-02-13 07:00,GBP,High,Claimant Count Change,ff
+2024-02-13 13:30,USD,High,Core CPI m/m,ff
+2024-02-14 07:00,GBP,High,CPI y/y,ff
+2024-02-14 15:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-02-14 20:30,USD,High,Core Retail Sales m/m,ff
+2024-02-14 20:30,USD,High,Empire State Manufacturing Index,ff
+2024-02-14 20:30,USD,High,Retail Sales m/m,ff
+2024-02-14 20:30,USD,High,Unemployment Claims,ff
+2024-02-15 07:00,GBP,High,GDP m/m,ff
+2024-02-15 20:30,GBP,High,Retail Sales m/m,ff
+2024-02-15 20:30,USD,High,Core PPI m/m,ff
+2024-02-15 20:30,USD,High,PPI m/m,ff
+2024-02-16 15:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2024-02-21 19:00,USD,High,FOMC Meeting Minutes,ff
+2024-02-21 20:30,EUR,High,French Flash Services PMI,ff
+2024-02-21 20:30,EUR,High,German Flash Services PMI,ff
+2024-02-21 20:30,GBP,High,Flash Services PMI,ff
+2024-02-21 20:30,USD,High,Flash Services PMI,ff
+2024-02-21 20:30,USD,High,Unemployment Claims,ff
+2024-02-22 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-02-22 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-02-22 09:30,GBP,High,Flash Manufacturing PMI,ff
+2024-02-22 14:45,USD,High,Flash Manufacturing PMI,ff
+2024-02-27 13:30,USD,High,Durable Goods Orders m/m,ff
+2024-02-27 15:00,USD,High,CB Consumer Confidence,ff
+2024-02-27 20:30,USD,High,Prelim GDP q/q,ff
+2024-02-28 20:30,USD,High,Core PCE Price Index m/m,ff
+2024-02-28 20:30,USD,High,Unemployment Claims,ff
+2024-02-29 20:29,EUR,High,German Prelim CPI m/m,ff
+2024-02-29 20:30,USD,High,Revised UoM Consumer Sentiment,ff
+2024-03-01 15:00,USD,High,ISM Manufacturing PMI,ff
+2024-03-05 04:00,JPY,High,BOJ Gov Ueda Speaks,ff
+2024-03-05 15:00,USD,High,ISM Services PMI,ff
+2024-03-05 20:30,USD,High,Fed Chair Powell Testifies,ff
+2024-03-05 20:30,USD,High,JOLTS Job Openings,ff
+2024-03-06 12:34,GBP,High,Annual Budget Release,ff
+2024-03-06 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-03-06 20:30,EUR,High,Monetary Policy Statement,ff
+2024-03-06 20:30,USD,High,Unemployment Claims,ff
+2024-03-07 13:15,EUR,High,Main Refinancing Rate,ff
+2024-03-07 13:45,EUR,High,ECB Press Conference,ff
+2024-03-07 15:00,USD,High,Fed Chair Powell Testifies,ff
+2024-03-07 20:30,USD,High,Average Hourly Earnings m/m,ff
+2024-03-07 20:30,USD,High,Non-Farm Employment Change,ff
+2024-03-07 20:30,USD,High,Unemployment Rate,ff
+2024-03-11 20:30,GBP,High,Claimant Count Change,ff
+2024-03-11 20:30,USD,High,CPI m/m,ff
+2024-03-11 20:30,USD,High,CPI y/y,ff
+2024-03-12 12:30,USD,High,Core CPI m/m,ff
+2024-03-12 17:01,USD,High,10-y Bond Auction,ff
+2024-03-12 20:30,GBP,High,GDP m/m,ff
+2024-03-13 17:01,USD,High,30-y Bond Auction,ff
+2024-03-13 20:30,USD,High,Core PPI m/m,ff
+2024-03-13 20:30,USD,High,Core Retail Sales m/m,ff
+2024-03-13 20:30,USD,High,PPI m/m,ff
+2024-03-13 20:30,USD,High,Retail Sales m/m,ff
+2024-03-13 20:30,USD,High,Unemployment Claims,ff
+2024-03-14 20:30,USD,High,Empire State Manufacturing Index,ff
+2024-03-15 14:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2024-03-18 20:30,JPY,High,Monetary Policy Statement,ff
+2024-03-19 03:36,JPY,High,BOJ Policy Rate,ff
+2024-03-19 06:30,JPY,High,BOJ Press Conference,ff
+2024-03-19 20:30,GBP,High,CPI y/y,ff
+2024-03-19 20:30,USD,High,FOMC Economic Projections,ff
+2024-03-19 20:30,USD,High,FOMC Statement,ff
+2024-03-20 18:00,USD,High,Federal Funds Rate,ff
+2024-03-20 18:30,USD,High,FOMC Press Conference,ff
+2024-03-20 19:30,EUR,High,French Flash Services PMI,ff
+2024-03-20 19:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-03-20 19:30,EUR,High,German Flash Services PMI,ff
+2024-03-20 19:30,GBP,High,Flash Services PMI,ff
+2024-03-20 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-03-20 19:30,GBP,High,Official Bank Rate,ff
+2024-03-20 19:30,USD,High,Flash Services PMI,ff
+2024-03-20 19:30,USD,High,Unemployment Claims,ff
+2024-03-21 07:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-03-21 08:30,GBP,High,Flash Manufacturing PMI,ff
+2024-03-21 11:00,GBP,High,Monetary Policy Summary,ff
+2024-03-21 12:45,USD,High,Flash Manufacturing PMI,ff
+2024-03-21 19:30,GBP,High,Retail Sales m/m,ff
+2024-03-21 19:30,USD,High,Fed Chair Powell Speaks,ff
+2024-03-22 19:29,EUR,High,Euro Summit,ff
+2024-03-26 13:00,USD,High,CB Consumer Confidence,ff
+2024-03-27 19:30,USD,High,Final GDP q/q,ff
+2024-03-27 19:30,USD,High,Revised UoM Consumer Sentiment,ff
+2024-03-27 19:30,USD,High,Unemployment Claims,ff
+2024-03-27 21:00,USD,High,FOMC Member Waller Speaks,ff
+2024-03-28 13:00,USD,High,Pending Home Sales m/m,ff
+2024-03-29 11:30,USD,High,Core PCE Price Index m/m,ff
+2024-03-29 14:30,USD,High,Fed Chair Powell Speaks,ff
+2024-04-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2024-04-02 13:00,USD,High,JOLTS Job Openings,ff
+2024-04-02 19:29,EUR,High,German Prelim CPI m/m,ff
+2024-04-03 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-04-03 13:00,USD,High,ISM Services PMI,ff
+2024-04-03 15:10,USD,High,Fed Chair Powell Speaks,ff
+2024-04-03 19:30,USD,High,Unemployment Claims,ff
+2024-04-04 19:30,USD,High,Average Hourly Earnings m/m,ff
+2024-04-04 19:30,USD,High,Non-Farm Employment Change,ff
+2024-04-04 19:30,USD,High,Unemployment Rate,ff
+2024-04-09 19:30,USD,High,CPI m/m,ff
+2024-04-09 19:30,USD,High,CPI y/y,ff
+2024-04-09 19:30,USD,High,Core CPI m/m,ff
+2024-04-10 17:00,USD,High,FOMC Meeting Minutes,ff
+2024-04-10 19:30,EUR,High,Monetary Policy Statement,ff
+2024-04-10 19:30,USD,High,PPI m/m,ff
+2024-04-10 19:30,USD,High,Unemployment Claims,ff
+2024-04-11 11:15,EUR,High,Main Refinancing Rate,ff
+2024-04-11 11:30,USD,High,Core PPI m/m,ff
+2024-04-11 11:45,EUR,High,ECB Press Conference,ff
+2024-04-11 16:01,USD,High,30-y Bond Auction,ff
+2024-04-11 19:30,GBP,High,GDP m/m,ff
+2024-04-12 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2024-04-14 19:30,USD,High,Core Retail Sales m/m,ff
+2024-04-14 19:30,USD,High,Empire State Manufacturing Index,ff
+2024-04-14 19:30,USD,High,Retail Sales m/m,ff
+2024-04-15 19:30,GBP,High,Claimant Count Change,ff
+2024-04-15 19:30,USD,High,Fed Chair Powell Speaks,ff
+2024-04-16 16:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-04-17 05:00,GBP,High,CPI y/y,ff
+2024-04-17 15:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-04-18 11:30,USD,High,Unemployment Claims,ff
+2024-04-18 19:30,GBP,High,Retail Sales m/m,ff
+2024-04-22 19:30,EUR,High,French Flash Services PMI,ff
+2024-04-22 19:30,EUR,High,German Flash Services PMI,ff
+2024-04-22 19:30,GBP,High,Flash Services PMI,ff
+2024-04-22 19:30,USD,High,Flash Services PMI,ff
+2024-04-23 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-04-23 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-04-23 07:30,GBP,High,Flash Manufacturing PMI,ff
+2024-04-23 12:45,USD,High,Flash Manufacturing PMI,ff
+2024-04-24 19:30,USD,High,Unemployment Claims,ff
+2024-04-25 11:30,USD,High,Advance GDP q/q,ff
+2024-04-25 13:00,USD,High,Pending Home Sales m/m,ff
+2024-04-25 19:30,JPY,High,BOJ Policy Rate,ff
+2024-04-25 19:30,JPY,High,Monetary Policy Statement,ff
+2024-04-26 02:22,JPY,High,BOJ Outlook Report,ff
+2024-04-26 05:30,JPY,High,BOJ Press Conference,ff
+2024-04-26 11:30,USD,High,Core PCE Price Index m/m,ff
+2024-04-26 13:00,USD,High,Revised UoM Consumer Sentiment,ff
+2024-04-29 19:29,EUR,High,German Prelim CPI m/m,ff
+2024-04-29 19:30,USD,High,Employment Cost Index q/q,ff
+2024-04-30 13:00,USD,High,CB Consumer Confidence,ff
+2024-04-30 19:30,USD,High,FOMC Statement,ff
+2024-04-30 19:30,USD,High,JOLTS Job Openings,ff
+2024-05-01 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-05-01 12:45,USD,High,Final Manufacturing PMI,ff
+2024-05-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2024-05-01 17:00,USD,High,Federal Funds Rate,ff
+2024-05-01 17:30,USD,High,FOMC Press Conference,ff
+2024-05-01 19:30,USD,High,Unemployment Claims,ff
+2024-05-02 19:30,USD,High,Non-Farm Employment Change,ff
+2024-05-02 19:30,USD,High,Unemployment Rate,ff
+2024-05-03 11:30,USD,High,Average Hourly Earnings m/m,ff
+2024-05-03 13:00,USD,High,ISM Services PMI,ff
+2024-05-08 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-05-08 19:30,GBP,High,Monetary Policy Summary,ff
+2024-05-08 19:30,GBP,High,Official Bank Rate,ff
+2024-05-09 10:00,GBP,High,BOE Monetary Policy Report,ff
+2024-05-09 10:30,GBP,High,BOE Gov Bailey Speaks,ff
+2024-05-09 11:30,USD,High,Unemployment Claims,ff
+2024-05-09 16:01,USD,High,30-y Bond Auction,ff
+2024-05-10 05:00,GBP,High,GDP m/m,ff
+2024-05-10 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2024-05-13 19:30,GBP,High,Claimant Count Change,ff
+2024-05-13 19:30,USD,High,Core PPI m/m,ff
+2024-05-13 19:30,USD,High,PPI m/m,ff
+2024-05-14 13:00,USD,High,Fed Chair Powell Speaks,ff
+2024-05-14 19:30,USD,High,CPI m/m,ff
+2024-05-14 19:30,USD,High,CPI y/y,ff
+2024-05-14 19:30,USD,High,Core CPI m/m,ff
+2024-05-14 19:30,USD,High,Core Retail Sales m/m,ff
+2024-05-14 19:30,USD,High,Empire State Manufacturing Index,ff
+2024-05-14 19:30,USD,High,Retail Sales m/m,ff
+2024-05-16 11:30,USD,High,Unemployment Claims,ff
+2024-05-21 16:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-05-22 05:00,GBP,High,CPI y/y,ff
+2024-05-22 17:00,USD,High,FOMC Meeting Minutes,ff
+2024-05-22 19:30,EUR,High,French Flash Services PMI,ff
+2024-05-22 19:30,EUR,High,German Flash Services PMI,ff
+2024-05-22 19:30,GBP,High,Flash Services PMI,ff
+2024-05-22 19:30,USD,High,Flash Services PMI,ff
+2024-05-22 19:30,USD,High,Unemployment Claims,ff
+2024-05-23 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-05-23 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-05-23 07:30,GBP,High,Flash Manufacturing PMI,ff
+2024-05-23 12:45,USD,High,Flash Manufacturing PMI,ff
+2024-05-23 19:30,GBP,High,Retail Sales m/m,ff
+2024-05-24 13:00,USD,High,Revised UoM Consumer Sentiment,ff
+2024-05-26 23:05,JPY,High,BOJ Gov Ueda Speaks,ff
+2024-05-28 13:00,USD,High,CB Consumer Confidence,ff
+2024-05-29 19:29,EUR,High,German Prelim CPI m/m,ff
+2024-05-29 19:30,USD,High,Prelim GDP q/q,ff
+2024-05-29 19:30,USD,High,Unemployment Claims,ff
+2024-05-30 13:00,USD,High,Pending Home Sales m/m,ff
+2024-05-30 19:30,EUR,High,CPI Flash Estimate y/y,ff
+2024-05-30 19:30,USD,High,Core PCE Price Index m/m,ff
+2024-05-31 08:00,EUR,High,Core CPI Flash Estimate y/y,ff
+2024-06-03 12:45,USD,High,Final Manufacturing PMI,ff
+2024-06-03 13:00,USD,High,ISM Manufacturing PMI,ff
+2024-06-04 13:00,USD,High,JOLTS Job Openings,ff
+2024-06-05 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-06-05 13:00,USD,High,ISM Services PMI,ff
+2024-06-05 19:30,EUR,High,Monetary Policy Statement,ff
+2024-06-05 19:30,USD,High,Unemployment Claims,ff
+2024-06-06 11:15,EUR,High,Main Refinancing Rate,ff
+2024-06-06 11:45,EUR,High,ECB Press Conference,ff
+2024-06-06 19:30,USD,High,Average Hourly Earnings m/m,ff
+2024-06-06 19:30,USD,High,Non-Farm Employment Change,ff
+2024-06-06 19:30,USD,High,Unemployment Rate,ff
+2024-06-09 19:29,EUR,High,European Parliamentary Elections,ff
+2024-06-11 05:00,GBP,High,Claimant Count Change,ff
+2024-06-11 19:30,GBP,High,GDP m/m,ff
+2024-06-11 19:30,USD,High,CPI m/m,ff
+2024-06-11 19:30,USD,High,CPI y/y,ff
+2024-06-11 19:30,USD,High,FOMC Economic Projections,ff
+2024-06-11 19:30,USD,High,FOMC Statement,ff
+2024-06-12 11:30,USD,High,Core CPI m/m,ff
+2024-06-12 17:00,USD,High,Federal Funds Rate,ff
+2024-06-12 17:30,USD,High,FOMC Press Conference,ff
+2024-06-12 19:30,USD,High,PPI m/m,ff
+2024-06-12 19:30,USD,High,Unemployment Claims,ff
+2024-06-13 11:30,USD,High,Core PPI m/m,ff
+2024-06-13 19:30,JPY,High,Monetary Policy Statement,ff
+2024-06-14 02:23,JPY,High,BOJ Policy Rate,ff
+2024-06-14 05:30,JPY,High,BOJ Press Conference,ff
+2024-06-14 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2024-06-16 19:30,USD,High,Empire State Manufacturing Index,ff
+2024-06-17 19:30,USD,High,Retail Sales m/m,ff
+2024-06-18 11:30,USD,High,Core Retail Sales m/m,ff
+2024-06-19 05:00,GBP,High,CPI y/y,ff
+2024-06-19 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-06-19 19:30,GBP,High,Official Bank Rate,ff
+2024-06-19 19:30,USD,High,Unemployment Claims,ff
+2024-06-20 10:00,GBP,High,Monetary Policy Summary,ff
+2024-06-20 19:00,USD,High,Treasury Currency Report,ff
+2024-06-20 19:30,EUR,High,French Flash Services PMI,ff
+2024-06-20 19:30,EUR,High,German Flash Services PMI,ff
+2024-06-20 19:30,GBP,High,Flash Services PMI,ff
+2024-06-20 19:30,USD,High,Flash Services PMI,ff
+2024-06-21 05:00,GBP,High,Retail Sales m/m,ff
+2024-06-21 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-06-21 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-06-21 07:30,GBP,High,Flash Manufacturing PMI,ff
+2024-06-21 12:45,USD,High,Flash Manufacturing PMI,ff
+2024-06-25 13:00,USD,High,CB Consumer Confidence,ff
+2024-06-26 13:00,USD,High,New Home Sales,ff
+2024-06-26 19:30,USD,High,Unemployment Claims,ff
+2024-06-27 08:30,GBP,High,BOE Gov Bailey Speaks,ff
+2024-06-27 11:30,USD,High,Final GDP q/q,ff
+2024-06-27 13:00,USD,High,Pending Home Sales m/m,ff
+2024-06-27 19:30,USD,High,Core PCE Price Index m/m,ff
+2024-06-30 19:29,EUR,High,French Parliamentary Elections,ff
+2024-07-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2024-07-01 19:29,EUR,High,German Prelim CPI m/m,ff
+2024-07-01 19:30,EUR,High,CPI Flash Estimate y/y,ff
+2024-07-01 19:30,USD,High,Fed Chair Powell Speaks,ff
+2024-07-02 08:00,EUR,High,Core CPI Flash Estimate y/y,ff
+2024-07-02 13:00,USD,High,JOLTS Job Openings,ff
+2024-07-02 19:30,USD,High,Unemployment Claims,ff
+2024-07-03 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-07-03 13:00,USD,High,ISM Services PMI,ff
+2024-07-03 17:00,USD,High,FOMC Meeting Minutes,ff
+2024-07-04 19:29,GBP,High,Parliamentary Elections,ff
+2024-07-04 19:30,USD,High,Average Hourly Earnings m/m,ff
+2024-07-04 19:30,USD,High,Non-Farm Employment Change,ff
+2024-07-04 19:30,USD,High,Unemployment Rate,ff
+2024-07-07 19:29,EUR,High,French Parliamentary Elections,ff
+2024-07-09 13:00,USD,High,Fed Chair Powell Testifies,ff
+2024-07-09 19:30,USD,High,Fed Chair Powell Testifies,ff
+2024-07-10 19:30,GBP,High,GDP m/m,ff
+2024-07-10 19:30,USD,High,CPI m/m,ff
+2024-07-10 19:30,USD,High,CPI y/y,ff
+2024-07-10 19:30,USD,High,Unemployment Claims,ff
+2024-07-11 11:30,USD,High,Core CPI m/m,ff
+2024-07-11 19:30,USD,High,Core PPI m/m,ff
+2024-07-11 19:30,USD,High,PPI m/m,ff
+2024-07-12 13:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2024-07-14 19:30,USD,High,Empire State Manufacturing Index,ff
+2024-07-15 15:30,USD,High,Fed Chair Powell Speaks,ff
+2024-07-15 19:30,USD,High,Core Retail Sales m/m,ff
+2024-07-15 19:30,USD,High,Retail Sales m/m,ff
+2024-07-17 05:00,GBP,High,CPI y/y,ff
+2024-07-17 19:30,EUR,High,Monetary Policy Statement,ff
+2024-07-17 19:30,GBP,High,Claimant Count Change,ff
+2024-07-18 11:15,EUR,High,Main Refinancing Rate,ff
+2024-07-18 11:30,USD,High,Unemployment Claims,ff
+2024-07-18 11:45,EUR,High,ECB Press Conference,ff
+2024-07-18 19:30,GBP,High,Retail Sales m/m,ff
+2024-07-23 19:30,EUR,High,French Flash Services PMI,ff
+2024-07-23 19:30,EUR,High,German Flash Services PMI,ff
+2024-07-23 19:30,GBP,High,Flash Services PMI,ff
+2024-07-23 19:30,USD,High,Flash Manufacturing PMI,ff
+2024-07-23 19:30,USD,High,Flash Services PMI,ff
+2024-07-24 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-07-24 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-07-24 07:30,GBP,High,Flash Manufacturing PMI,ff
+2024-07-24 19:30,USD,High,Unemployment Claims,ff
+2024-07-25 11:30,USD,High,Advance GDP q/q,ff
+2024-07-26 11:30,USD,High,Core PCE Price Index m/m,ff
+2024-07-29 19:30,USD,High,JOLTS Job Openings,ff
+2024-07-30 13:00,USD,High,CB Consumer Confidence,ff
+2024-07-30 19:29,EUR,High,German Prelim CPI m/m,ff
+2024-07-30 19:30,EUR,High,CPI Flash Estimate y/y,ff
+2024-07-30 19:30,JPY,High,BOJ Policy Rate,ff
+2024-07-30 19:30,JPY,High,Monetary Policy Statement,ff
+2024-07-30 19:30,USD,High,Employment Cost Index q/q,ff
+2024-07-30 19:30,USD,High,FOMC Statement,ff
+2024-07-31 02:57,JPY,High,BOJ Outlook Report,ff
+2024-07-31 05:30,JPY,High,BOJ Press Conference,ff
+2024-07-31 08:00,EUR,High,Core CPI Flash Estimate y/y,ff
+2024-07-31 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-07-31 13:00,USD,High,Pending Home Sales m/m,ff
+2024-07-31 17:00,USD,High,Federal Funds Rate,ff
+2024-07-31 17:30,USD,High,FOMC Press Conference,ff
+2024-07-31 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-07-31 19:30,GBP,High,Monetary Policy Summary,ff
+2024-07-31 19:30,GBP,High,Official Bank Rate,ff
+2024-08-01 10:00,GBP,High,BOE Monetary Policy Report,ff
+2024-08-01 10:30,GBP,High,BOE Gov Bailey Speaks,ff
+2024-08-01 11:30,USD,High,Unemployment Claims,ff
+2024-08-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2024-08-01 19:30,USD,High,Non-Farm Employment Change,ff
+2024-08-01 19:30,USD,High,Unemployment Rate,ff
+2024-08-02 11:30,USD,High,Average Hourly Earnings m/m,ff
+2024-08-05 13:00,USD,High,ISM Services PMI,ff
+2024-08-08 11:30,USD,High,Unemployment Claims,ff
+2024-08-12 19:30,USD,High,PPI m/m,ff
+2024-08-13 05:00,GBP,High,Claimant Count Change,ff
+2024-08-13 11:30,USD,High,Core PPI m/m,ff
+2024-08-13 19:30,USD,High,CPI m/m,ff
+2024-08-13 19:30,USD,High,CPI y/y,ff
+2024-08-14 05:00,GBP,High,CPI y/y,ff
+2024-08-14 11:30,USD,High,Core CPI m/m,ff
+2024-08-14 19:30,USD,High,Core Retail Sales m/m,ff
+2024-08-14 19:30,USD,High,Retail Sales m/m,ff
+2024-08-14 19:30,USD,High,Unemployment Claims,ff
+2024-08-15 05:00,GBP,High,GDP m/m,ff
+2024-08-16 05:00,GBP,High,Retail Sales m/m,ff
+2024-08-21 17:00,USD,High,FOMC Meeting Minutes,ff
+2024-08-21 19:30,EUR,High,French Flash Services PMI,ff
+2024-08-21 19:30,EUR,High,German Flash Services PMI,ff
+2024-08-21 19:30,GBP,High,Flash Services PMI,ff
+2024-08-21 19:30,USD,High,Flash Services PMI,ff
+2024-08-22 06:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-08-22 06:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-08-22 07:30,GBP,High,Flash Manufacturing PMI,ff
+2024-08-22 11:30,USD,High,Unemployment Claims,ff
+2024-08-22 12:45,USD,High,Flash Manufacturing PMI,ff
+2024-08-22 23:33,JPY,High,BOJ Gov Ueda Speaks,ff
+2024-08-23 03:00,JPY,High,BOJ Gov Ueda Speaks,ff
+2024-08-23 13:00,USD,High,Fed Chair Powell Speaks,ff
+2024-08-23 14:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-08-26 19:30,USD,High,CB Consumer Confidence,ff
+2024-08-28 19:30,USD,High,Prelim GDP q/q,ff
+2024-08-28 19:30,USD,High,Unemployment Claims,ff
+2024-08-29 19:29,EUR,High,German Prelim CPI m/m,ff
+2024-08-29 19:30,USD,High,Core PCE Price Index m/m,ff
+2024-08-30 08:00,EUR,High,CPI Flash Estimate y/y,ff
+2024-09-03 13:00,USD,High,ISM Manufacturing PMI,ff
+2024-09-04 13:00,USD,High,JOLTS Job Openings,ff
+2024-09-04 19:30,USD,High,Unemployment Claims,ff
+2024-09-05 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-09-05 13:00,USD,High,ISM Services PMI,ff
+2024-09-05 19:30,USD,High,Average Hourly Earnings m/m,ff
+2024-09-05 19:30,USD,High,Non-Farm Employment Change,ff
+2024-09-05 19:30,USD,High,Unemployment Rate,ff
+2024-09-06 14:00,USD,High,FOMC Member Waller Speaks,ff
+2024-09-09 19:30,GBP,High,Claimant Count Change,ff
+2024-09-10 19:30,USD,High,CPI m/m,ff
+2024-09-10 19:30,USD,High,CPI y/y,ff
+2024-09-11 05:00,GBP,High,GDP m/m,ff
+2024-09-11 11:30,USD,High,Core CPI m/m,ff
+2024-09-11 19:30,EUR,High,Monetary Policy Statement,ff
+2024-09-11 19:30,USD,High,Core PPI m/m,ff
+2024-09-11 19:30,USD,High,PPI m/m,ff
+2024-09-11 19:30,USD,High,Unemployment Claims,ff
+2024-09-12 11:15,EUR,High,Main Refinancing Rate,ff
+2024-09-12 11:45,EUR,High,ECB Press Conference,ff
+2024-09-16 19:30,USD,High,Core Retail Sales m/m,ff
+2024-09-16 19:30,USD,High,Retail Sales m/m,ff
+2024-09-17 19:30,USD,High,FOMC Economic Projections,ff
+2024-09-17 19:30,USD,High,FOMC Statement,ff
+2024-09-18 05:00,GBP,High,CPI y/y,ff
+2024-09-18 17:00,USD,High,Federal Funds Rate,ff
+2024-09-18 17:30,USD,High,FOMC Press Conference,ff
+2024-09-18 19:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-09-18 19:30,GBP,High,Official Bank Rate,ff
+2024-09-19 10:00,GBP,High,Monetary Policy Summary,ff
+2024-09-19 11:30,USD,High,Unemployment Claims,ff
+2024-09-19 19:30,GBP,High,Retail Sales m/m,ff
+2024-09-19 19:30,JPY,High,Monetary Policy Statement,ff
+2024-09-20 01:52,JPY,High,BOJ Policy Rate,ff
+2024-09-20 05:30,JPY,High,BOJ Press Conference,ff
+2024-09-22 20:30,EUR,High,French Flash Services PMI,ff
+2024-09-22 20:30,EUR,High,German Flash Services PMI,ff
+2024-09-22 20:30,GBP,High,Flash Services PMI,ff
+2024-09-22 20:30,USD,High,Flash Services PMI,ff
+2024-09-23 07:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-09-23 07:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-09-23 08:30,GBP,High,Flash Manufacturing PMI,ff
+2024-09-23 13:45,USD,High,Flash Manufacturing PMI,ff
+2024-09-24 05:05,JPY,High,BOJ Gov Ueda Speaks,ff
+2024-09-24 14:00,USD,High,CB Consumer Confidence,ff
+2024-09-25 20:30,USD,High,Unemployment Claims,ff
+2024-09-26 12:30,USD,High,Final GDP q/q,ff
+2024-09-26 13:20,USD,High,Fed Chair Powell Speaks,ff
+2024-09-26 20:30,USD,High,Core PCE Price Index m/m,ff
+2024-09-30 17:55,USD,High,Fed Chair Powell Speaks,ff
+2024-09-30 20:29,EUR,High,German Prelim CPI m/m,ff
+2024-09-30 20:30,EUR,High,CPI Flash Estimate y/y,ff
+2024-09-30 20:30,USD,High,ISM Manufacturing PMI,ff
+2024-09-30 20:30,USD,High,JOLTS Job Openings,ff
+2024-10-01 09:00,EUR,High,Core CPI Flash Estimate y/y,ff
+2024-10-02 12:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-10-03 12:30,USD,High,Unemployment Claims,ff
+2024-10-03 14:00,USD,High,ISM Services PMI,ff
+2024-10-03 20:30,USD,High,Non-Farm Employment Change,ff
+2024-10-03 20:30,USD,High,Unemployment Rate,ff
+2024-10-04 12:30,USD,High,Average Hourly Earnings m/m,ff
+2024-10-09 18:00,USD,High,FOMC Meeting Minutes,ff
+2024-10-09 20:30,USD,High,CPI m/m,ff
+2024-10-09 20:30,USD,High,CPI y/y,ff
+2024-10-09 20:30,USD,High,Unemployment Claims,ff
+2024-10-10 12:30,USD,High,Core CPI m/m,ff
+2024-10-10 20:30,GBP,High,GDP m/m,ff
+2024-10-10 20:30,USD,High,Core PPI m/m,ff
+2024-10-10 20:30,USD,High,PPI m/m,ff
+2024-10-14 20:30,GBP,High,Claimant Count Change,ff
+2024-10-16 06:00,GBP,High,CPI y/y,ff
+2024-10-16 20:30,EUR,High,Monetary Policy Statement,ff
+2024-10-16 20:30,USD,High,Core Retail Sales m/m,ff
+2024-10-16 20:30,USD,High,Retail Sales m/m,ff
+2024-10-16 20:30,USD,High,Unemployment Claims,ff
+2024-10-17 12:15,EUR,High,Main Refinancing Rate,ff
+2024-10-17 12:45,EUR,High,ECB Press Conference,ff
+2024-10-18 06:00,GBP,High,Retail Sales m/m,ff
+2024-10-22 13:25,GBP,High,BOE Gov Bailey Speaks,ff
+2024-10-23 18:45,GBP,High,BOE Gov Bailey Speaks,ff
+2024-10-23 20:30,EUR,High,French Flash Services PMI,ff
+2024-10-23 20:30,EUR,High,German Flash Services PMI,ff
+2024-10-23 20:30,GBP,High,Flash Services PMI,ff
+2024-10-23 20:30,USD,High,Flash Services PMI,ff
+2024-10-24 07:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-10-24 07:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-10-24 08:30,GBP,High,Flash Manufacturing PMI,ff
+2024-10-24 12:30,USD,High,Unemployment Claims,ff
+2024-10-24 13:45,USD,High,Flash Manufacturing PMI,ff
+2024-10-24 19:45,GBP,High,BOE Gov Bailey Speaks,ff
+2024-10-27 20:29,JPY,High,Lower House Elections,ff
+2024-10-28 20:30,USD,High,JOLTS Job Openings,ff
+2024-10-29 14:00,USD,High,CB Consumer Confidence,ff
+2024-10-30 12:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-10-30 12:30,USD,High,Advance GDP q/q,ff
+2024-10-30 20:29,EUR,High,German Prelim CPI m/m,ff
+2024-10-30 20:30,JPY,High,BOJ Policy Rate,ff
+2024-10-30 20:30,JPY,High,Monetary Policy Statement,ff
+2024-10-30 20:30,USD,High,Core PCE Price Index m/m,ff
+2024-10-30 20:30,USD,High,Employment Cost Index q/q,ff
+2024-10-30 20:30,USD,High,Unemployment Claims,ff
+2024-10-31 02:48,JPY,High,BOJ Outlook Report,ff
+2024-10-31 06:30,JPY,High,BOJ Press Conference,ff
+2024-10-31 20:30,USD,High,Non-Farm Employment Change,ff
+2024-10-31 20:30,USD,High,Unemployment Rate,ff
+2024-11-01 12:30,USD,High,Average Hourly Earnings m/m,ff
+2024-11-01 14:00,USD,High,ISM Manufacturing PMI,ff
+2024-11-05 15:00,USD,High,ISM Services PMI,ff
+2024-11-05 20:29,USD,High,Congressional Elections,ff
+2024-11-05 20:29,USD,High,Presidential Election,ff
+2024-11-06 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-11-06 20:30,GBP,High,Monetary Policy Summary,ff
+2024-11-06 20:30,GBP,High,Official Bank Rate,ff
+2024-11-06 20:30,USD,High,FOMC Statement,ff
+2024-11-07 12:00,GBP,High,BOE Monetary Policy Report,ff
+2024-11-07 12:30,GBP,High,BOE Gov Bailey Speaks,ff
+2024-11-07 13:30,USD,High,Unemployment Claims,ff
+2024-11-07 19:00,USD,High,Federal Funds Rate,ff
+2024-11-07 19:30,USD,High,FOMC Press Conference,ff
+2024-11-11 20:30,GBP,High,Claimant Count Change,ff
+2024-11-12 20:30,USD,High,CPI m/m,ff
+2024-11-12 20:30,USD,High,CPI y/y,ff
+2024-11-13 13:30,USD,High,Core CPI m/m,ff
+2024-11-13 20:30,USD,High,PPI m/m,ff
+2024-11-13 20:30,USD,High,Unemployment Claims,ff
+2024-11-14 13:30,USD,High,Core PPI m/m,ff
+2024-11-14 20:00,USD,High,Fed Chair Powell Speaks,ff
+2024-11-14 20:30,GBP,High,GDP m/m,ff
+2024-11-14 20:30,USD,High,Core Retail Sales m/m,ff
+2024-11-14 20:30,USD,High,Retail Sales m/m,ff
+2024-11-14 20:43,GBP,High,BOE Gov Bailey Speaks,ff
+2024-11-18 01:05,JPY,High,BOJ Gov Ueda Speaks,ff
+2024-11-18 20:30,GBP,High,Monetary Policy Report Hearings,ff
+2024-11-19 20:30,GBP,High,CPI y/y,ff
+2024-11-20 20:30,USD,High,Unemployment Claims,ff
+2024-11-21 05:12,JPY,High,BOJ Gov Ueda Speaks,ff
+2024-11-21 20:30,EUR,High,French Flash Services PMI,ff
+2024-11-21 20:30,EUR,High,German Flash Services PMI,ff
+2024-11-21 20:30,GBP,High,Flash Services PMI,ff
+2024-11-21 20:30,GBP,High,Retail Sales m/m,ff
+2024-11-21 20:30,USD,High,Flash Services PMI,ff
+2024-11-22 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-11-22 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-11-22 09:30,GBP,High,Flash Manufacturing PMI,ff
+2024-11-22 14:45,USD,High,Flash Manufacturing PMI,ff
+2024-11-25 20:30,USD,High,CB Consumer Confidence,ff
+2024-11-26 19:00,USD,High,FOMC Meeting Minutes,ff
+2024-11-26 20:30,USD,High,Unemployment Claims,ff
+2024-11-27 13:30,USD,High,Prelim GDP q/q,ff
+2024-11-27 15:00,USD,High,Core PCE Price Index m/m,ff
+2024-11-28 20:29,EUR,High,German Prelim CPI m/m,ff
+2024-11-29 11:00,GBP,High,BOE Gov Bailey Speaks,ff
+2024-12-02 15:00,USD,High,ISM Manufacturing PMI,ff
+2024-12-03 15:00,USD,High,JOLTS Job Openings,ff
+2024-12-04 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2024-12-04 15:00,USD,High,ISM Services PMI,ff
+2024-12-04 18:45,USD,High,Fed Chair Powell Speaks,ff
+2024-12-04 20:30,USD,High,Unemployment Claims,ff
+2024-12-05 20:30,USD,High,Average Hourly Earnings m/m,ff
+2024-12-05 20:30,USD,High,Non-Farm Employment Change,ff
+2024-12-05 20:30,USD,High,Unemployment Rate,ff
+2024-12-10 20:30,USD,High,CPI m/m,ff
+2024-12-10 20:30,USD,High,CPI y/y,ff
+2024-12-11 13:30,USD,High,Core CPI m/m,ff
+2024-12-11 20:30,EUR,High,Monetary Policy Statement,ff
+2024-12-11 20:30,USD,High,Core PPI m/m,ff
+2024-12-11 20:30,USD,High,PPI m/m,ff
+2024-12-11 20:30,USD,High,Unemployment Claims,ff
+2024-12-12 13:15,EUR,High,Main Refinancing Rate,ff
+2024-12-12 13:45,EUR,High,ECB Press Conference,ff
+2024-12-12 20:30,GBP,High,GDP m/m,ff
+2024-12-15 20:30,EUR,High,French Flash Services PMI,ff
+2024-12-15 20:30,EUR,High,German Flash Services PMI,ff
+2024-12-15 20:30,GBP,High,Flash Services PMI,ff
+2024-12-15 20:30,USD,High,Flash Services PMI,ff
+2024-12-16 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2024-12-16 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2024-12-16 09:30,GBP,High,Flash Manufacturing PMI,ff
+2024-12-16 14:45,USD,High,Flash Manufacturing PMI,ff
+2024-12-16 20:30,USD,High,Core Retail Sales m/m,ff
+2024-12-16 20:30,USD,High,Retail Sales m/m,ff
+2024-12-17 07:00,GBP,High,Claimant Count Change,ff
+2024-12-17 20:30,USD,High,FOMC Economic Projections,ff
+2024-12-17 20:30,USD,High,FOMC Statement,ff
+2024-12-18 07:00,GBP,High,CPI y/y,ff
+2024-12-18 19:00,USD,High,Federal Funds Rate,ff
+2024-12-18 19:30,USD,High,FOMC Press Conference,ff
+2024-12-18 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2024-12-18 20:30,GBP,High,Official Bank Rate,ff
+2024-12-18 20:30,JPY,High,Monetary Policy Statement,ff
+2024-12-18 20:30,USD,High,Unemployment Claims,ff
+2024-12-19 02:52,JPY,High,BOJ Policy Rate,ff
+2024-12-19 06:30,JPY,High,BOJ Press Conference,ff
+2024-12-19 12:00,GBP,High,Monetary Policy Summary,ff
+2024-12-19 13:30,USD,High,Final GDP q/q,ff
+2024-12-19 20:30,GBP,High,Retail Sales m/m,ff
+2024-12-19 20:30,USD,High,Core PCE Price Index m/m,ff
+2024-12-26 13:30,USD,High,Unemployment Claims,ff
+2025-01-02 13:30,USD,High,Unemployment Claims,ff
+2025-01-03 15:00,USD,High,ISM Manufacturing PMI,ff
+2025-01-06 20:29,EUR,High,German Prelim CPI m/m,ff
+2025-01-06 20:30,USD,High,ISM Services PMI,ff
+2025-01-06 20:30,USD,High,JOLTS Job Openings,ff
+2025-01-08 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2025-01-08 13:30,USD,High,Unemployment Claims,ff
+2025-01-08 19:00,USD,High,FOMC Meeting Minutes,ff
+2025-01-09 20:30,USD,High,Average Hourly Earnings m/m,ff
+2025-01-09 20:30,USD,High,Non-Farm Employment Change,ff
+2025-01-09 20:30,USD,High,Unemployment Rate,ff
+2025-01-13 20:30,USD,High,PPI m/m,ff
+2025-01-14 13:30,USD,High,Core PPI m/m,ff
+2025-01-14 20:30,GBP,High,CPI y/y,ff
+2025-01-14 20:30,USD,High,CPI m/m,ff
+2025-01-14 20:30,USD,High,CPI y/y,ff
+2025-01-14 20:30,USD,High,Core CPI m/m,ff
+2025-01-15 20:30,GBP,High,GDP m/m,ff
+2025-01-15 20:30,USD,High,Retail Sales m/m,ff
+2025-01-15 20:30,USD,High,Unemployment Claims,ff
+2025-01-16 13:30,USD,High,Core Retail Sales m/m,ff
+2025-01-17 07:00,GBP,High,Retail Sales m/m,ff
+2025-01-20 17:00,USD,High,President Trump Speaks,ff
+2025-01-21 07:00,GBP,High,Claimant Count Change,ff
+2025-01-22 20:30,USD,High,Unemployment Claims,ff
+2025-01-23 16:00,USD,High,President Trump Speaks,ff
+2025-01-23 20:30,EUR,High,French Flash Services PMI,ff
+2025-01-23 20:30,EUR,High,German Flash Services PMI,ff
+2025-01-23 20:30,GBP,High,Flash Services PMI,ff
+2025-01-23 20:30,JPY,High,BOJ Policy Rate,ff
+2025-01-23 20:30,JPY,High,Monetary Policy Statement,ff
+2025-01-23 20:30,USD,High,Flash Services PMI,ff
+2025-01-24 03:23,JPY,High,BOJ Outlook Report,ff
+2025-01-24 06:30,JPY,High,BOJ Press Conference,ff
+2025-01-24 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2025-01-24 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2025-01-24 09:30,GBP,High,Flash Manufacturing PMI,ff
+2025-01-24 14:45,USD,High,Flash Manufacturing PMI,ff
+2025-01-28 15:00,USD,High,CB Consumer Confidence,ff
+2025-01-28 20:30,USD,High,FOMC Statement,ff
+2025-01-29 14:15,GBP,High,BOE Gov Bailey Speaks,ff
+2025-01-29 19:00,USD,High,Federal Funds Rate,ff
+2025-01-29 19:30,USD,High,FOMC Press Conference,ff
+2025-01-29 20:30,EUR,High,Monetary Policy Statement,ff
+2025-01-29 20:30,USD,High,Unemployment Claims,ff
+2025-01-30 13:15,EUR,High,Main Refinancing Rate,ff
+2025-01-30 13:30,USD,High,Advance GDP q/q,ff
+2025-01-30 13:45,EUR,High,ECB Press Conference,ff
+2025-01-30 20:30,USD,High,Core PCE Price Index m/m,ff
+2025-01-30 20:30,USD,High,Employment Cost Index q/q,ff
+2025-01-31 20:29,EUR,High,German Prelim CPI m/m,ff
+2025-02-03 15:00,USD,High,ISM Manufacturing PMI,ff
+2025-02-04 15:00,USD,High,JOLTS Job Openings,ff
+2025-02-04 22:10,USD,High,President Trump Speaks,ff
+2025-02-05 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2025-02-05 15:00,USD,High,ISM Services PMI,ff
+2025-02-05 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2025-02-05 20:30,GBP,High,Monetary Policy Summary,ff
+2025-02-05 20:30,GBP,High,Official Bank Rate,ff
+2025-02-06 12:00,GBP,High,BOE Monetary Policy Report,ff
+2025-02-06 12:30,GBP,High,BOE Gov Bailey Speaks,ff
+2025-02-06 13:30,USD,High,Unemployment Claims,ff
+2025-02-06 20:30,USD,High,Average Hourly Earnings m/m,ff
+2025-02-06 20:30,USD,High,Non-Farm Employment Change,ff
+2025-02-06 20:30,USD,High,Unemployment Rate,ff
+2025-02-06 21:05,GBP,High,BOE Gov Bailey Speaks,ff
+2025-02-10 21:30,USD,High,President Trump Speaks,ff
+2025-02-11 12:15,GBP,High,BOE Gov Bailey Speaks,ff
+2025-02-11 15:00,USD,High,Fed Chair Powell Testifies,ff
+2025-02-11 20:30,USD,High,CPI m/m,ff
+2025-02-11 20:30,USD,High,CPI y/y,ff
+2025-02-11 20:30,USD,High,Fed Chair Powell Testifies,ff
+2025-02-11 20:40,USD,High,President Trump Speaks,ff
+2025-02-12 13:30,USD,High,Core CPI m/m,ff
+2025-02-12 20:29,EUR,High,Greek Presidential Elections,ff
+2025-02-12 20:30,GBP,High,GDP m/m,ff
+2025-02-12 20:30,USD,High,PPI m/m,ff
+2025-02-12 20:30,USD,High,Unemployment Claims,ff
+2025-02-12 20:48,USD,High,President Trump Speaks,ff
+2025-02-13 13:30,USD,High,Core PPI m/m,ff
+2025-02-13 18:36,USD,High,President Trump Speaks,ff
+2025-02-13 20:30,USD,High,Core Retail Sales m/m,ff
+2025-02-13 20:30,USD,High,Retail Sales m/m,ff
+2025-02-14 19:08,USD,High,President Trump Speaks,ff
+2025-02-18 07:00,GBP,High,Claimant Count Change,ff
+2025-02-18 09:30,GBP,High,BOE Gov Bailey Speaks,ff
+2025-02-18 20:30,USD,High,President Trump Speaks,ff
+2025-02-18 21:13,USD,High,President Trump Speaks,ff
+2025-02-19 07:00,GBP,High,CPI y/y,ff
+2025-02-19 19:00,USD,High,FOMC Meeting Minutes,ff
+2025-02-19 20:30,USD,High,Unemployment Claims,ff
+2025-02-19 22:00,USD,High,President Trump Speaks,ff
+2025-02-20 20:30,EUR,High,French Flash Services PMI,ff
+2025-02-20 20:30,EUR,High,German Flash Services PMI,ff
+2025-02-20 20:30,GBP,High,Flash Services PMI,ff
+2025-02-20 20:30,USD,High,Flash Services PMI,ff
+2025-02-21 00:20,USD,High,President Trump Speaks,ff
+2025-02-21 07:00,GBP,High,Retail Sales m/m,ff
+2025-02-21 08:15,EUR,High,French Flash Manufacturing PMI,ff
+2025-02-21 08:30,EUR,High,German Flash Manufacturing PMI,ff
+2025-02-21 09:30,GBP,High,Flash Manufacturing PMI,ff
+2025-02-21 14:45,USD,High,Flash Manufacturing PMI,ff
+2025-02-21 20:56,USD,High,President Trump Speaks,ff
+2025-02-23 20:29,EUR,High,German Federal Elections,ff
+2025-02-24 19:49,USD,High,President Trump Speaks,ff
+2025-02-25 20:59,USD,High,President Trump Speaks,ff
+2025-02-26 20:30,USD,High,Prelim GDP q/q,ff
+2025-02-26 20:30,USD,High,Unemployment Claims,ff
+2025-02-27 20:30,USD,High,Core PCE Price Index m/m,ff
+2025-02-28 17:15,USD,High,President Trump Speaks,ff
+2025-02-28 20:29,EUR,High,German Prelim CPI m/m,ff
+2025-03-03 15:00,USD,High,ISM Manufacturing PMI,ff
+2025-03-05 02:10,USD,High,President Trump Speaks,ff
+2025-03-05 13:15,USD,High,ADP Non-Farm Employment Change,ff
+2025-03-05 15:00,USD,High,ISM Services PMI,ff
+2025-03-05 20:30,EUR,High,Monetary Policy Statement,ff
+2025-03-05 20:30,USD,High,Unemployment Claims,ff
+2025-03-06 13:15,EUR,High,Main Refinancing Rate,ff
+2025-03-06 13:45,EUR,High,ECB Press Conference,ff
+2025-03-06 20:29,EUR,High,Euro Summit,ff
+2025-03-06 20:30,USD,High,Average Hourly Earnings m/m,ff
+2025-03-06 20:30,USD,High,Non-Farm Employment Change,ff
+2025-03-06 20:30,USD,High,Unemployment Rate,ff
+2025-03-07 17:30,USD,High,Fed Chair Powell Speaks,ff
+2025-03-11 14:00,USD,High,JOLTS Job Openings,ff
+2025-03-11 20:30,USD,High,CPI m/m,ff
+2025-03-11 20:30,USD,High,CPI y/y,ff
+2025-03-12 12:30,USD,High,Core CPI m/m,ff
+2025-03-12 20:30,USD,High,Core PPI m/m,ff
+2025-03-12 20:30,USD,High,PPI m/m,ff
+2025-03-12 20:30,USD,High,Unemployment Claims,ff
+2025-03-13 20:30,GBP,High,GDP m/m,ff
+2025-03-13 20:30,USD,High,Prelim UoM Inflation Expectations,ff
+2025-03-14 14:00,USD,High,Prelim UoM Consumer Sentiment,ff
+2025-03-16 20:30,USD,High,Core Retail Sales m/m,ff
+2025-03-16 20:30,USD,High,Retail Sales m/m,ff
+2025-03-18 20:30,JPY,High,Monetary Policy Statement,ff
+2025-03-18 20:30,USD,High,FOMC Economic Projections,ff
+2025-03-18 20:30,USD,High,FOMC Statement,ff
+2025-03-19 02:25,JPY,High,BOJ Policy Rate,ff
+2025-03-19 06:30,JPY,High,BOJ Press Conference,ff
+2025-03-19 18:00,USD,High,Federal Funds Rate,ff
+2025-03-19 18:30,USD,High,FOMC Press Conference,ff
+2025-03-19 20:30,GBP,High,Claimant Count Change,ff
+2025-03-19 20:30,GBP,High,MPC Official Bank Rate Votes,ff
+2025-03-19 20:30,GBP,High,Official Bank Rate,ff
+2025-03-19 20:30,USD,High,Unemployment Claims,ff
+2025-03-20 12:00,GBP,High,Monetary Policy Summary,ff
+2025-03-23 19:30,EUR,High,French Flash Services PMI,ff
+2025-03-23 19:30,EUR,High,German Flash Services PMI,ff
+2025-03-23 19:30,GBP,High,Flash Services PMI,ff
+2025-03-23 19:30,USD,High,Flash Services PMI,ff
+2025-03-24 07:15,EUR,High,French Flash Manufacturing PMI,ff
+2025-03-24 07:30,EUR,High,German Flash Manufacturing PMI,ff
+2025-03-24 08:30,GBP,High,Flash Manufacturing PMI,ff
+2025-03-24 12:45,USD,High,Flash Manufacturing PMI,ff
+2025-03-24 17:00,GBP,High,BOE Gov Bailey Speaks,ff
+2025-03-26 06:00,GBP,High,CPI y/y,ff
+2025-03-26 11:30,GBP,High,Annual Budget Release,ff
+2025-03-26 19:00,USD,High,President Trump Speaks,ff
+2025-03-26 19:30,USD,High,Unemployment Claims,ff
+2025-03-27 11:30,USD,High,Final GDP q/q,ff
+2025-03-27 19:30,GBP,High,Retail Sales m/m,ff
+2025-03-27 19:30,USD,High,Core PCE Price Index m/m,ff
+2025-03-31 19:29,EUR,High,German Prelim CPI m/m,ff
+2025-03-31 19:30,USD,High,JOLTS Job Openings,ff
+2025-04-01 13:00,USD,High,ISM Manufacturing PMI,ff
+2025-04-02 11:15,USD,High,ADP Non-Farm Employment Change,ff
+2025-04-02 19:00,USD,High,President Trump Speaks,ff
+2025-04-02 19:30,USD,High,Unemployment Claims,ff
+2025-04-03 13:00,USD,High,ISM Services PMI,ff
+2025-04-03 19:30,USD,High,Average Hourly Earnings m/m,ff
+2025-04-03 19:30,USD,High,Non-Farm Employment Change,ff
+2025-04-03 19:30,USD,High,Unemployment Rate,ff
+2025-04-04 14:25,USD,High,Fed Chair Powell Speaks,ff
+2025-04-09 18:00,USD,High,FOMC Meeting Minutes,official
+2025-04-10 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-04-10 12:30,USD,High,Unemployment Claims,rule
+2025-04-11 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2025-04-17 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2025-04-17 12:30,USD,High,Unemployment Claims,rule
+2025-04-17 12:45,EUR,High,ECB Press Conference,official
+2025-04-24 12:30,USD,High,Unemployment Claims,rule
+2025-04-29 14:00,USD,High,JOLTS Job Openings,official
+2025-04-30 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2025-04-30 12:30,USD,High,Employment Cost Index q/q,official
+2025-05-01 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2025-05-01 06:30,JPY,High,BOJ Press Conference,official
+2025-05-01 12:30,USD,High,Unemployment Claims,rule
+2025-05-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2025-05-02 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2025-05-05 14:00,USD,High,ISM Services PMI,rule
+2025-05-07 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2025-05-07 18:30,USD,High,FOMC Press Conference,official
+2025-05-08 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2025-05-08 12:30,USD,High,Unemployment Claims,rule
+2025-05-13 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-05-15 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2025-05-15 12:30,USD,High,Unemployment Claims,rule
+2025-05-22 12:30,USD,High,Unemployment Claims,rule
+2025-05-28 18:00,USD,High,FOMC Meeting Minutes,official
+2025-05-29 12:30,USD,High,Unemployment Claims,rule
+2025-06-02 14:00,USD,High,ISM Manufacturing PMI,rule
+2025-06-03 14:00,USD,High,JOLTS Job Openings,official
+2025-06-04 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2025-06-04 14:00,USD,High,ISM Services PMI,rule
+2025-06-05 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2025-06-05 12:30,USD,High,Unemployment Claims,rule
+2025-06-05 12:45,EUR,High,ECB Press Conference,official
+2025-06-06 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2025-06-11 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-06-12 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2025-06-12 12:30,USD,High,Unemployment Claims,rule
+2025-06-17 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2025-06-17 06:30,JPY,High,BOJ Press Conference,official
+2025-06-18 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2025-06-18 18:30,USD,High,FOMC Press Conference,official
+2025-06-19 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2025-06-19 12:30,USD,High,Unemployment Claims,rule
+2025-06-26 12:30,USD,High,Unemployment Claims,rule
+2025-07-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2025-07-01 14:00,USD,High,JOLTS Job Openings,official
+2025-07-03 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2025-07-03 12:30,USD,High,Unemployment Claims,rule
+2025-07-03 14:00,USD,High,ISM Services PMI,rule
+2025-07-09 18:00,USD,High,FOMC Meeting Minutes,official
+2025-07-10 12:30,USD,High,Unemployment Claims,rule
+2025-07-15 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-07-16 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2025-07-17 12:30,USD,High,Unemployment Claims,rule
+2025-07-24 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2025-07-24 12:30,USD,High,Unemployment Claims,rule
+2025-07-24 12:45,EUR,High,ECB Press Conference,official
+2025-07-29 14:00,USD,High,JOLTS Job Openings,official
+2025-07-30 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2025-07-30 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2025-07-30 18:30,USD,High,FOMC Press Conference,official
+2025-07-31 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2025-07-31 06:30,JPY,High,BOJ Press Conference,official
+2025-07-31 12:30,USD,High,Employment Cost Index q/q,official
+2025-07-31 12:30,USD,High,Unemployment Claims,rule
+2025-08-01 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2025-08-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2025-08-05 14:00,USD,High,ISM Services PMI,rule
+2025-08-07 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2025-08-07 12:30,USD,High,Unemployment Claims,rule
+2025-08-12 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-08-14 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2025-08-14 12:30,USD,High,Unemployment Claims,rule
+2025-08-20 18:00,USD,High,FOMC Meeting Minutes,official
+2025-08-21 12:30,USD,High,Unemployment Claims,rule
+2025-08-28 12:30,USD,High,Unemployment Claims,rule
+2025-09-02 14:00,USD,High,ISM Manufacturing PMI,rule
+2025-09-03 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2025-09-03 14:00,USD,High,JOLTS Job Openings,official
+2025-09-04 12:30,USD,High,Unemployment Claims,rule
+2025-09-04 14:00,USD,High,ISM Services PMI,rule
+2025-09-05 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2025-09-10 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2025-09-11 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2025-09-11 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-09-11 12:30,USD,High,Unemployment Claims,rule
+2025-09-11 12:45,EUR,High,ECB Press Conference,official
+2025-09-17 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2025-09-17 18:30,USD,High,FOMC Press Conference,official
+2025-09-18 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2025-09-18 12:30,USD,High,Unemployment Claims,rule
+2025-09-19 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2025-09-19 06:30,JPY,High,BOJ Press Conference,official
+2025-09-25 12:30,USD,High,Unemployment Claims,rule
+2025-09-30 14:00,USD,High,JOLTS Job Openings,official
+2025-10-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2025-10-02 12:30,USD,High,Unemployment Claims,rule
+2025-10-03 14:00,USD,High,ISM Services PMI,rule
+2025-10-08 18:00,USD,High,FOMC Meeting Minutes,official
+2025-10-09 12:30,USD,High,Unemployment Claims,rule
+2025-10-16 12:30,USD,High,Unemployment Claims,rule
+2025-10-23 12:30,USD,High,Unemployment Claims,rule
+2025-10-24 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-10-29 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2025-10-29 18:30,USD,High,FOMC Press Conference,official
+2025-10-30 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2025-10-30 06:30,JPY,High,BOJ Press Conference,official
+2025-10-30 12:30,USD,High,Unemployment Claims,rule
+2025-10-30 13:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2025-10-30 13:45,EUR,High,ECB Press Conference,official
+2025-11-03 15:00,USD,High,ISM Manufacturing PMI,rule
+2025-11-05 15:00,USD,High,ISM Services PMI,rule
+2025-11-06 12:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2025-11-06 13:30,USD,High,Unemployment Claims,rule
+2025-11-13 13:30,USD,High,Unemployment Claims,rule
+2025-11-19 19:00,USD,High,FOMC Meeting Minutes,official
+2025-11-20 13:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2025-11-20 13:30,USD,High,Unemployment Claims,rule
+2025-11-25 13:30,USD,High,PPI m/m / Core PPI m/m,official
+2025-11-27 13:30,USD,High,Unemployment Claims,rule
+2025-12-01 15:00,USD,High,ISM Manufacturing PMI,rule
+2025-12-03 15:00,USD,High,ISM Services PMI,rule
+2025-12-04 13:30,USD,High,Unemployment Claims,rule
+2025-12-09 15:00,USD,High,JOLTS Job Openings,official
+2025-12-10 13:30,USD,High,Employment Cost Index q/q,official
+2025-12-10 19:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2025-12-10 19:30,USD,High,FOMC Press Conference,official
+2025-12-11 13:30,USD,High,Unemployment Claims,rule
+2025-12-16 13:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2025-12-18 12:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2025-12-18 13:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2025-12-18 13:30,USD,High,CPI m/m / Core CPI m/m,official
+2025-12-18 13:30,USD,High,Unemployment Claims,rule
+2025-12-18 13:45,EUR,High,ECB Press Conference,official
+2025-12-19 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2025-12-19 06:30,JPY,High,BOJ Press Conference,official
+2025-12-25 13:30,USD,High,Unemployment Claims,rule
+2025-12-30 19:00,USD,High,FOMC Meeting Minutes,official
+2026-01-01 13:30,USD,High,Unemployment Claims,rule
+2026-01-02 15:00,USD,High,ISM Manufacturing PMI,rule
+2026-01-06 15:00,USD,High,ISM Services PMI,rule
+2026-01-07 13:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-01-07 15:00,USD,High,JOLTS Job Openings,official
+2026-01-08 13:30,USD,High,Unemployment Claims,rule
+2026-01-09 13:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-01-13 13:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-01-14 13:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-01-15 13:30,USD,High,Unemployment Claims,rule
+2026-01-22 13:30,USD,High,Unemployment Claims,rule
+2026-01-23 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2026-01-23 06:30,JPY,High,BOJ Press Conference,official
+2026-01-28 19:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2026-01-28 19:30,USD,High,FOMC Press Conference,official
+2026-01-29 13:30,USD,High,Unemployment Claims,rule
+2026-01-30 13:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-02-02 15:00,USD,High,ISM Manufacturing PMI,rule
+2026-02-04 15:00,USD,High,ISM Services PMI,rule
+2026-02-05 12:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2026-02-05 13:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2026-02-05 13:30,USD,High,Unemployment Claims,rule
+2026-02-05 13:45,EUR,High,ECB Press Conference,official
+2026-02-05 15:00,USD,High,JOLTS Job Openings,official
+2026-02-10 13:30,USD,High,Employment Cost Index q/q,official
+2026-02-11 13:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-02-12 13:30,USD,High,Unemployment Claims,rule
+2026-02-13 13:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-02-18 19:00,USD,High,FOMC Meeting Minutes,official
+2026-02-19 13:30,USD,High,Unemployment Claims,rule
+2026-02-26 13:30,USD,High,Unemployment Claims,rule
+2026-02-27 13:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-03-02 15:00,USD,High,ISM Manufacturing PMI,rule
+2026-03-04 13:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-03-04 15:00,USD,High,ISM Services PMI,rule
+2026-03-05 13:30,USD,High,Unemployment Claims,rule
+2026-03-06 13:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-03-11 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-03-12 12:30,USD,High,Unemployment Claims,rule
+2026-03-13 14:00,USD,High,JOLTS Job Openings,official
+2026-03-18 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-03-18 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2026-03-18 18:30,USD,High,FOMC Press Conference,official
+2026-03-19 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2026-03-19 06:30,JPY,High,BOJ Press Conference,official
+2026-03-19 12:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2026-03-19 12:30,USD,High,Unemployment Claims,rule
+2026-03-19 13:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2026-03-19 13:45,EUR,High,ECB Press Conference,official
+2026-03-26 12:30,USD,High,Unemployment Claims,rule
+2026-03-31 14:00,USD,High,JOLTS Job Openings,official
+2026-04-01 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-04-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2026-04-02 12:30,USD,High,Unemployment Claims,rule
+2026-04-03 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-04-03 14:00,USD,High,ISM Services PMI,rule
+2026-04-08 18:00,USD,High,FOMC Meeting Minutes,official
+2026-04-09 12:30,USD,High,Unemployment Claims,rule
+2026-04-10 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-04-14 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-04-16 12:30,USD,High,Unemployment Claims,rule
+2026-04-23 12:30,USD,High,Unemployment Claims,rule
+2026-04-28 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2026-04-28 06:30,JPY,High,BOJ Press Conference,official
+2026-04-29 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2026-04-29 18:30,USD,High,FOMC Press Conference,official
+2026-04-30 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2026-04-30 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2026-04-30 12:30,USD,High,Employment Cost Index q/q,official
+2026-04-30 12:30,USD,High,Unemployment Claims,rule
+2026-04-30 12:45,EUR,High,ECB Press Conference,official
+2026-05-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2026-05-05 14:00,USD,High,ISM Services PMI,rule
+2026-05-05 14:00,USD,High,JOLTS Job Openings,official
+2026-05-06 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-05-07 12:30,USD,High,Unemployment Claims,rule
+2026-05-08 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-05-12 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-05-13 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-05-14 12:30,USD,High,Unemployment Claims,rule
+2026-05-20 18:00,USD,High,FOMC Meeting Minutes,official
+2026-05-21 12:30,USD,High,Unemployment Claims,rule
+2026-05-28 12:30,USD,High,Unemployment Claims,rule
+2026-06-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2026-06-02 14:00,USD,High,JOLTS Job Openings,official
+2026-06-03 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-06-03 14:00,USD,High,ISM Services PMI,rule
+2026-06-04 12:30,USD,High,Unemployment Claims,rule
+2026-06-05 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-06-10 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-06-11 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2026-06-11 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-06-11 12:30,USD,High,Unemployment Claims,rule
+2026-06-11 12:45,EUR,High,ECB Press Conference,official
+2026-06-16 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2026-06-16 06:30,JPY,High,BOJ Press Conference,official
+2026-06-17 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2026-06-17 18:30,USD,High,FOMC Press Conference,official
+2026-06-18 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2026-06-18 12:30,USD,High,Unemployment Claims,rule
+2026-06-25 12:30,USD,High,Unemployment Claims,rule
+2026-06-30 14:00,USD,High,JOLTS Job Openings,official
+2026-07-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2026-07-02 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-07-02 12:30,USD,High,Unemployment Claims,rule
+2026-07-06 14:00,USD,High,ISM Services PMI,rule
+2026-07-08 18:00,USD,High,FOMC Meeting Minutes,official
+2026-07-09 12:30,USD,High,Unemployment Claims,rule
+2026-07-14 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-07-15 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-07-16 12:30,USD,High,Unemployment Claims,rule
+2026-07-23 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2026-07-23 12:30,USD,High,Unemployment Claims,rule
+2026-07-23 12:45,EUR,High,ECB Press Conference,official
+2026-07-29 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2026-07-29 18:30,USD,High,FOMC Press Conference,official
+2026-07-30 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2026-07-30 12:30,USD,High,Unemployment Claims,rule
+2026-07-31 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2026-07-31 06:30,JPY,High,BOJ Press Conference,official
+2026-07-31 12:30,USD,High,Employment Cost Index q/q,official
+2026-08-03 14:00,USD,High,ISM Manufacturing PMI,rule
+2026-08-04 14:00,USD,High,JOLTS Job Openings,official
+2026-08-05 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-08-05 14:00,USD,High,ISM Services PMI,rule
+2026-08-06 12:30,USD,High,Unemployment Claims,rule
+2026-08-07 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-08-12 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-08-13 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-08-13 12:30,USD,High,Unemployment Claims,rule
+2026-08-19 18:00,USD,High,FOMC Meeting Minutes,official
+2026-08-20 12:30,USD,High,Unemployment Claims,rule
+2026-08-27 12:30,USD,High,Unemployment Claims,rule
+2026-09-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2026-09-01 14:00,USD,High,JOLTS Job Openings,official
+2026-09-02 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-09-03 12:30,USD,High,Unemployment Claims,rule
+2026-09-03 14:00,USD,High,ISM Services PMI,rule
+2026-09-04 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-09-10 12:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2026-09-10 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-09-10 12:30,USD,High,Unemployment Claims,rule
+2026-09-10 12:45,EUR,High,ECB Press Conference,official
+2026-09-11 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-09-16 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2026-09-16 18:30,USD,High,FOMC Press Conference,official
+2026-09-17 11:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2026-09-17 12:30,USD,High,Unemployment Claims,rule
+2026-09-18 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2026-09-18 06:30,JPY,High,BOJ Press Conference,official
+2026-09-24 12:30,USD,High,Unemployment Claims,rule
+2026-09-29 14:00,USD,High,JOLTS Job Openings,official
+2026-09-30 12:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-10-01 12:30,USD,High,Unemployment Claims,rule
+2026-10-01 14:00,USD,High,ISM Manufacturing PMI,rule
+2026-10-02 12:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-10-05 14:00,USD,High,ISM Services PMI,rule
+2026-10-07 18:00,USD,High,FOMC Meeting Minutes,official
+2026-10-08 12:30,USD,High,Unemployment Claims,rule
+2026-10-14 12:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-10-15 12:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-10-15 12:30,USD,High,Unemployment Claims,rule
+2026-10-22 12:30,USD,High,Unemployment Claims,rule
+2026-10-28 18:00,USD,High,FOMC Statement / Federal Funds Rate,official
+2026-10-28 18:30,USD,High,FOMC Press Conference,official
+2026-10-29 12:30,USD,High,Unemployment Claims,rule
+2026-10-29 13:15,EUR,High,Main Refinancing Rate / Monetary Policy Statement,official
+2026-10-29 13:45,EUR,High,ECB Press Conference,official
+2026-10-30 03:00,JPY,High,BOJ Policy Rate / Monetary Policy Statement,official
+2026-10-30 06:30,JPY,High,BOJ Press Conference,official
+2026-10-30 12:30,USD,High,Employment Cost Index q/q,official
+2026-11-02 15:00,USD,High,ISM Manufacturing PMI,rule
+2026-11-03 15:00,USD,High,JOLTS Job Openings,official
+2026-11-04 13:15,USD,High,ADP Non-Farm Employment Change,rule
+2026-11-04 15:00,USD,High,ISM Services PMI,rule
+2026-11-05 12:00,GBP,High,Official Bank Rate / Monetary Policy Summary,official
+2026-11-05 13:30,USD,High,Unemployment Claims,rule
+2026-11-06 13:30,USD,High,Non-Farm Employment Change / Unemployment Rate,official
+2026-11-10 13:30,USD,High,CPI m/m / Core CPI m/m,official
+2026-11-12 13:30,USD,High,Unemployment Claims,rule
+2026-11-13 13:30,USD,High,PPI m/m / Core PPI m/m,official
+2026-11-18 19:00,USD,High,FOMC Meeting Minutes,official
+2026-11-19 13:30,USD,High,Unemployment Claims,rule

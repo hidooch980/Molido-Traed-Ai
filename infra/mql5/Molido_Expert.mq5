@@ -3,7 +3,7 @@
 //| Upgrade of Molido_Master: same safety, auto-detect, real block.  |
 //+------------------------------------------------------------------+
 #property copyright   "MolidoTrade AI"
-#property version     "2.44"
+#property version     "2.45"
 #property description "Molido Expert – AI Trading Power. Demo only; real accounts blocked."
 #define MOLIDO_EXPERT_UI
 #define MOLIDO_EA_NAME          "Molido_Expert"
@@ -20,7 +20,7 @@
 #define MOLIDO_DEFAULT_REHEARSAL true
 #define MOLIDO_USE_FIBO         false
 #define MOLIDO_REAL_SUPPORTED   false
-#define MOLIDO_EA_VERSION       "2.44"
+#define MOLIDO_EA_VERSION       "2.45"
 //--- Expert 2.30 safety (demo). These only tighten shared Risk Brain caps.
 input group "Expert 2.30 safety"
 input double ExpertMetalRiskPct         = 0.15;  // XAU/XAG risk % (never above the 0.5% hard cap)
@@ -98,6 +98,9 @@ input bool   ExpertUseRolloverBlackout    = false; // optional daily rollover en
 input int    ExpertRolloverHourGMT        = 21;
 input int    ExpertRolloverMinsBefore     = 15;
 input int    ExpertRolloverMinsAfter      = 15;
+input group "Expert 2.45 tester news calendar (tester only; live unchanged)"
+input string ExpertNewsCsvName          = "molido_news_hist.csv"; // Common\\Files, then MQL5\\Files
+input bool   ExpertNewsCsvEmbedFallback = true;  // tester: use the compiled-in copy if the file is not found
 input group "Expert 2.44 agents (each default off; tighten/block only)"
 input bool   AgUseRK01             = false; // RK01 chief risk guard
 input double AgRK01DailyStopPct    = 2.0;   // block new entries at this daily loss %

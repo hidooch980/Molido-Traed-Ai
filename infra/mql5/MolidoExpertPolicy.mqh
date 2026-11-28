@@ -582,6 +582,8 @@ bool ExpertNewsBlocked(const string symbol, string &why)
       return(false);
    int before = (ExpertNewsMinsBefore > 0 ? ExpertNewsMinsBefore : 30);
    int after  = (ExpertNewsMinsAfter > 0 ? ExpertNewsMinsAfter : 30);
+   if((bool)MQLInfoInteger(MQL_TESTER))
+      return(NewsCsvBlocked(symbol, ExpertGmtNow(), before, after, 0, why)); // 2.45: tester reads the CSV
    datetime now = TimeGMT();
    datetime from = now - after * 60;
    datetime to   = now + before * 60;

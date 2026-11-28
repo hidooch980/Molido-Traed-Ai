@@ -208,6 +208,8 @@ bool Ag244RT06(const string symbol, string &why)
   {
    int pre = (AgRT06MinsBefore > 0 ? AgRT06MinsBefore : 30);
    int post = (AgRT06MinsAfter > 0 ? AgRT06MinsAfter : 15);
+   if((bool)MQLInfoInteger(MQL_TESTER))
+      return(!NewsCsvBlocked(symbol, ExpertGmtNow(), pre, post, 1, why)); // 2.45: tester reads the CSV
    datetime now = TimeTradeServer();
    if(now <= 0)
       now = TimeCurrent();

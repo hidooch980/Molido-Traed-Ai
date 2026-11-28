@@ -2271,6 +2271,7 @@ bool MolidoRequestUpdate()
 
 #include "MolidoI18n.mqh"
 #ifdef MOLIDO_EXPERT_UI
+#include "MolidoNewsCsv.mqh"   // 2.45 tester-only historical calendar
 #include "MolidoExpertPolicy.mqh"
 #include "MolidoDecision.mqh" // 3.0 analysis modules + decision layer (default off)
 #include "MolidoV2Filters.mqh"
