@@ -3,7 +3,7 @@
 //| Upgrade of Molido_Master: same safety, auto-detect, real block.  |
 //+------------------------------------------------------------------+
 #property copyright   "MolidoTrade AI"
-#property version     "2.45"
+#property version     "2.46"
 #property description "Molido Expert – AI Trading Power. Demo only; real accounts blocked."
 #define MOLIDO_EXPERT_UI
 #define MOLIDO_EA_NAME          "Molido_Expert"
@@ -20,7 +20,7 @@
 #define MOLIDO_DEFAULT_REHEARSAL true
 #define MOLIDO_USE_FIBO         false
 #define MOLIDO_REAL_SUPPORTED   false
-#define MOLIDO_EA_VERSION       "2.45"
+#define MOLIDO_EA_VERSION       "2.46"
 //--- Expert 2.30 safety (demo). These only tighten shared Risk Brain caps.
 input group "Expert 2.30 safety"
 input double ExpertMetalRiskPct         = 0.15;  // XAU/XAG risk % (never above the 0.5% hard cap)
@@ -98,6 +98,17 @@ input bool   ExpertUseRolloverBlackout    = false; // optional daily rollover en
 input int    ExpertRolloverHourGMT        = 21;
 input int    ExpertRolloverMinsBefore     = 15;
 input int    ExpertRolloverMinsAfter      = 15;
+enum ENUM_EXPERT_ELOCK_MODE
+  {
+   ELOCK_END_OF_DAY = 0,   // until end of day (broker/daily-TZ day)
+   ELOCK_MINUTES    = 1    // for N minutes
+  };
+input group "Expert 2.46 emergency lock and equity sizing (default off; can only block / shrink)"
+input bool   ExpertELockEnable   = false;                // block new entries after consecutive losses
+input int    ExpertELockLosses   = 3;                    // consecutive losing closed trades (this magic and symbol)
+input ENUM_EXPERT_ELOCK_MODE ExpertELockMode = ELOCK_MINUTES; // lock length mode
+input int    ExpertELockMinutes  = 60;                   // minutes (mode MINUTES)
+input bool   ExpertEquitySizing  = false;                // risk-% lot base = min(balance, equity)
 input group "Expert 2.45 tester news calendar (tester only; live unchanged)"
 input string ExpertNewsCsvName          = "molido_news_hist.csv"; // Common\\Files, then MQL5\\Files
 input bool   ExpertNewsCsvEmbedFallback = true;  // tester: use the compiled-in copy if the file is not found

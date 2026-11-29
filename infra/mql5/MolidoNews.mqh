@@ -355,7 +355,7 @@ bool DemoNewsTradeOnce()
 #ifdef MOLIDO_EXPERT_UI
    ExpertSetLotsSymbol(_Symbol);
 #endif
-   double lots = DemoSizeLots(AccountInfoDouble(ACCOUNT_BALANCE), risk_pct, MathAbs(entry - sl),
+   double lots = DemoSizeLots(DemoRiskBase(), risk_pct, MathAbs(entry - sl),
                               tick_size, tick_value, lot_step, min_lot, max_lot);
    if(lots <= 0.0)
      {

@@ -904,6 +904,51 @@ void ExpertManageExits()
      }
   }
 
+//--- 2.46 emergency lock: after N consecutive losing closed trades (this magic and
+//--- symbol) block new entries until end of day or for X minutes. Block-only.
+bool ExpertELockBlocked(const string symbol, string &why)
+  {
+   if(!ExpertELockEnable)
+      return(false);
+   int need = (ExpertELockLosses > 0 ? ExpertELockLosses : 3);
+   datetime now = TimeCurrent();
+   if(!HistorySelect(now - 3 * 86400, now + 1))
+      return(false);
+   int streak = 0;
+   datetime last_loss = 0;
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+     {
+      ulong ticket = HistoryDealGetTicket(i);
+      if(ticket == 0)
+         continue;
+      if((long)HistoryDealGetInteger(ticket, DEAL_MAGIC) != DEMO_SCALPER_MAGIC)
+         continue;
+      if(HistoryDealGetString(ticket, DEAL_SYMBOL) != symbol)
+         continue;
+      long en = HistoryDealGetInteger(ticket, DEAL_ENTRY);
+      if(en != DEAL_ENTRY_OUT && en != DEAL_ENTRY_OUT_BY && en != DEAL_ENTRY_INOUT)
+         continue;
+      double pnl = HistoryDealGetDouble(ticket, DEAL_PROFIT)
+                   + HistoryDealGetDouble(ticket, DEAL_SWAP)
+                   + HistoryDealGetDouble(ticket, DEAL_COMMISSION);
+      if(pnl >= 0.0)
+         break;
+      if(streak == 0)
+         last_loss = (datetime)HistoryDealGetInteger(ticket, DEAL_TIME);
+      streak++;
+     }
+   if(streak < need || last_loss <= 0)
+      return(false);
+   datetime until = (ExpertELockMode == ELOCK_END_OF_DAY
+                     ? ExpertNextDayStart(last_loss)
+                     : last_loss + (datetime)((ExpertELockMinutes > 0 ? ExpertELockMinutes : 60) * 60));
+   if(now >= until)
+      return(false);
+   why = "emergency lock: " + IntegerToString(streak) + " consecutive losses on " + symbol +
+         ", locked until " + TimeToString(until, TIME_DATE | TIME_MINUTES);
+   return(true);
+  }
+
 bool ExpertPolicyAllow(const string symbol, const string side,
                        const double entry, const double sl, const double tp,
                        string &why)
@@ -914,6 +959,8 @@ bool ExpertPolicyAllow(const string symbol, const string side,
       why = "standby: another Molido_Expert instance owns this account";
       return(false);
      }
+   if(ExpertELockBlocked(symbol, why))
+      return(false);
    if(ExpertMetalsInLondon(symbol))
      {
       why = "metals blocked during London session (GMT " +

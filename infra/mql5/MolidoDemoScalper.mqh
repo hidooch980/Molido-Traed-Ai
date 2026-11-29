@@ -1216,6 +1216,21 @@ double DemoEma(const string symbol, const ENUM_TIMEFRAMES tf, const int period, 
   }
 
 //+------------------------------------------------------------------+
+//--- 2.46: risk-% lot base. Balance, or min(balance, equity) when ExpertEquitySizing is on.
+double DemoRiskBase()
+  {
+   double base = AccountInfoDouble(ACCOUNT_BALANCE);
+#ifdef MOLIDO_EXPERT_UI
+   if(ExpertEquitySizing)
+     {
+      double eq = AccountInfoDouble(ACCOUNT_EQUITY);
+      if(eq > 0.0 && eq < base)
+         base = eq;
+     }
+#endif
+   return(base);
+  }
+
 double DemoSizeLots(const double balance, const double risk_pct, const double sl_distance,
                     const double tick_size, const double tick_value,
                     const double lot_step, const double min_lot, const double symbol_max)
@@ -2023,7 +2038,7 @@ void DemoEvaluateSymbol(const string raw_name)
 #ifdef MOLIDO_EXPERT_UI
    ExpertSetLotsSymbol(symbol);
 #endif
-   double lots = DemoSizeLots(AccountInfoDouble(ACCOUNT_BALANCE), risk_pct, sl_dist,
+   double lots = DemoSizeLots(DemoRiskBase(), risk_pct, sl_dist,
                               tick_size, tick_value, lot_step, min_lot, max_lot);
 #ifdef MOLIDO_EXPERT_UI
    if(lots > 0.0 && AgUseRK03)
@@ -2229,7 +2244,7 @@ bool DemoRefuseUnsafeOpen(const string id, const string symbol, const string sid
 #ifdef MOLIDO_EXPERT_UI
    ExpertSetLotsSymbol(symbol);
 #endif
-   double allowed = DemoSizeLots(AccountInfoDouble(ACCOUNT_BALANCE), risk_pct,
+   double allowed = DemoSizeLots(DemoRiskBase(), risk_pct,
                                  MathAbs(entry - stop), tick_size, tick_value,
                                  lot_step, min_lot, max_lot);
    if(allowed <= 0.0 || lots > allowed + 1e-8)

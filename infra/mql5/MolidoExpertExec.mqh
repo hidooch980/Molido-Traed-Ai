@@ -125,7 +125,7 @@ bool ExpertManualTrade(const string side)
    double max_lot    = SymbolInfoDouble(symbol, SYMBOL_VOLUME_MAX);
    double sl_dist    = MathAbs(entry - sl);
    ExpertSetLotsSymbol(symbol);
-   double lots = DemoSizeLots(AccountInfoDouble(ACCOUNT_BALANCE), risk_pct, sl_dist,
+   double lots = DemoSizeLots(DemoRiskBase(), risk_pct, sl_dist,
                               tick_size, tick_value, lot_step, min_lot, max_lot);
    //--- a smaller requested lot is safer; a larger one is clamped
    if(g_ex_lot > 0.0 && g_ex_lot < lots)
