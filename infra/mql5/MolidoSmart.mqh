@@ -615,6 +615,7 @@ void DemoManagePositions()
       return;
 #ifdef MOLIDO_EXPERT_UI
    ExpertManageExits();
+   Expert247ManageExits();
    bool allow_be = UseBreakEven && ExpertAllowBreakEven();
    bool allow_tr = UseTrailing && ExpertAllowTrailing();
 #else

@@ -2282,6 +2282,7 @@ bool MolidoRequestUpdate()
 #include "MolidoDemoScalper.mqh"
 #include "MolidoFibo.mqh"
 #include "MolidoNews.mqh"
+#include "MolidoRegimeExit.mqh" // 2.47 regime + smart exit (default off)
 #include "MolidoSmart.mqh"
 #include "MolidoProtect.mqh"
 #include "MolidoUniverse.mqh"

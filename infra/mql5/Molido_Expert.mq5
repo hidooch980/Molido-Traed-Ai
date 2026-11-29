@@ -3,7 +3,7 @@
 //| Upgrade of Molido_Master: same safety, auto-detect, real block.  |
 //+------------------------------------------------------------------+
 #property copyright   "MolidoTrade AI"
-#property version     "2.46"
+#property version     "2.47"
 #property description "Molido Expert – AI Trading Power. Demo only; real accounts blocked."
 #define MOLIDO_EXPERT_UI
 #define MOLIDO_EA_NAME          "Molido_Expert"
@@ -20,7 +20,7 @@
 #define MOLIDO_DEFAULT_REHEARSAL true
 #define MOLIDO_USE_FIBO         false
 #define MOLIDO_REAL_SUPPORTED   false
-#define MOLIDO_EA_VERSION       "2.46"
+#define MOLIDO_EA_VERSION       "2.47"
 //--- Expert 2.30 safety (demo). These only tighten shared Risk Brain caps.
 input group "Expert 2.30 safety"
 input double ExpertMetalRiskPct         = 0.15;  // XAU/XAG risk % (never above the 0.5% hard cap)
@@ -103,6 +103,29 @@ enum ENUM_EXPERT_ELOCK_MODE
    ELOCK_END_OF_DAY = 0,   // until end of day (broker/daily-TZ day)
    ELOCK_MINUTES    = 1    // for N minutes
   };
+enum ENUM_EXPERT_REGIME_VOL
+  {
+   REGIME_VOL_HALF  = 0,   // VOLATILE regime: scale risk down (ExpertRegimeVolFactor)
+   REGIME_VOL_BLOCK = 1    // VOLATILE regime: block entries
+  };
+input group "Expert 2.47 regime detection (default off; only blocks / reduces risk)"
+input bool   ExpertRegimeEnable         = false; // classify H1: TREND / RANGE / VOLATILE
+input ENUM_EXPERT_REGIME_VOL ExpertRegimeVolMode = REGIME_VOL_HALF;
+input double ExpertRegimeVolFactor      = 0.5;   // risk factor in VOLATILE (<=1)
+input double ExpertRegimeVolPct         = 90.0;  // VOLATILE: H1 ATR percentile >= this
+input double ExpertRegimeAdxTrend       = 25.0;  // TREND: ADX >= this and EMA50/200 aligned
+input double ExpertRegimeAdxRange       = 20.0;  // RANGE: ADX < this
+input bool   ExpertRegimeBlockTrendInRange = false; // RANGE: block entries that follow the H1 EMA trend
+input group "Expert 2.47 smart exit (default off)"
+input bool   ExpertSmartExitEnable      = false; // partial + breakeven at 1R, ATR trail on the rest
+input double ExpertSExitPartialPct      = 50.0;  // % of volume closed at ExpertSExitPartialR (0 = no partial)
+input double ExpertSExitPartialR        = 1.0;
+input double ExpertSExitTrailAtrMult    = 1.5;   // x M15 ATR(14) trail on the remainder (0 = no trail)
+input bool   ExpertSExitNewsClose       = false; // close open positions before high-impact news
+input int    ExpertSExitNewsMins        = 30;
+input bool   ExpertSExitFridayClose     = false; // close open positions before the Friday close
+input int    ExpertSExitFridayHourGMT   = 22;    // Friday market close (GMT hour)
+input int    ExpertSExitFridayMins      = 30;    // minutes before that
 input group "Expert 2.46 emergency lock and equity sizing (default off; can only block / shrink)"
 input bool   ExpertELockEnable   = false;                // block new entries after consecutive losses
 input int    ExpertELockLosses   = 3;                    // consecutive losing closed trades (this magic and symbol)

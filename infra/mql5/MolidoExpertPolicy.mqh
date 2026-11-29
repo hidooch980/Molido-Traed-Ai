@@ -24,6 +24,7 @@ bool     g_ex_hist_ok     = true;
 double ExpertSafeModeFactor();
 bool   ExpertQualityAllow(const string symbol, const string side, string &why);
 bool   V2ConfirmationAllow(const string symbol, const string side, string &why);
+double Expert247RegimeFactor(const string symbol, const string side, string &why);
 
 void ExpertSetLotsSymbol(const string symbol)
   {

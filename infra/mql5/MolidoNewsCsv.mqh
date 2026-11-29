@@ -131,4 +131,22 @@ bool NewsCsvBlocked(const string symbol, const datetime now_utc, const int mins_
    return(false);
   }
 
+//--- 2.47: event due within the next `mins` minutes. False when there is no data (never forces an exit).
+bool NewsCsvSoon(const string symbol, const datetime now_utc, const int mins, string &why)
+  {
+   if(!NewsCsvLoad())
+      return(false);
+   if(now_utc < g_nc_t[0] || now_utc > g_nc_t[g_nc_n - 1] + 86400)
+      return(false);
+   datetime to = now_utc + mins * 60;
+   for(int i = NewsCsvLowerBound(now_utc); i < g_nc_n && g_nc_t[i] <= to; i++)
+     {
+      if(!ExpertCurrencyMatch(symbol, g_nc_ccy[i]))
+         continue;
+      why = "high-impact " + g_nc_ccy[i] + " " + g_nc_title[i] + " (csv) within " + IntegerToString(mins) + " min";
+      return(true);
+     }
+   return(false);
+  }
+
 #endif

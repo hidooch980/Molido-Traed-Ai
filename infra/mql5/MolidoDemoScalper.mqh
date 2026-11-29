@@ -1541,6 +1541,24 @@ ENUM_DEMO_VERDICT DemoReview(const string symbol, const string side,
         }
      }
 #endif
+#ifdef MOLIDO_EXPERT_UI
+   if(ExpertRegimeEnable)
+     {
+      string rwhy = "";
+      double rf = Expert247RegimeFactor(symbol, side, rwhy);
+      if(rf <= 0.0)
+        {
+         reasons = rwhy;
+         return(DEMO_BLOCK);
+        }
+      if(rf < 1.0)
+        {
+         size_factor *= rf;
+         if(StringLen(reasons) == 0)
+            reasons = rwhy;
+        }
+     }
+#endif
    risk_pct = NormalizeDouble(DemoActiveRiskPct() * size_factor, 4);
    string ddwhy = "";
    if(ProfileNearDdBreach(risk_pct, ddwhy))
