@@ -2283,6 +2283,7 @@ bool MolidoRequestUpdate()
 #include "MolidoFibo.mqh"
 #include "MolidoNews.mqh"
 #include "MolidoRegimeExit.mqh" // 2.47 regime + smart exit (default off)
+#include "MolidoEntry248.mqh"    // 2.48 min stop / M5 confirm / TP-R (default off)
 #include "MolidoSmart.mqh"
 #include "MolidoProtect.mqh"
 #include "MolidoUniverse.mqh"

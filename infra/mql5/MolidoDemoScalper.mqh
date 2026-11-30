@@ -2035,6 +2035,20 @@ void DemoEvaluateSymbol(const string raw_name)
         }
      }
 #endif
+#ifdef MOLIDO_EXPERT_UI
+   //--- 2.48 (default off): min stop / TP in R, then M5 confirmation
+   if(ExpertMinStopEnable || ExpertTpRMult > 0.0 || ExpertM5ConfirmEnable)
+     {
+      string lwhy = "";
+      if(!Expert248Levels(symbol, side, entry, sl, tp, lwhy) ||
+         (ExpertM5ConfirmEnable && !Expert248M5Gate(symbol, side, lwhy)))
+        {
+         SmcSignalBlocked(symbol, side, lwhy);
+         DemoLog(symbol, side, DEMO_BLOCK, lwhy, 0, entry, sl, tp, spread, atr, 0, 0, 0);
+         return;
+        }
+     }
+#endif
    double risk_pct = 0.0, size_factor = 0.0, daily_pnl_pct = 0.0;
    string reasons = "";
    ENUM_DEMO_VERDICT verdict = DemoReview(symbol, side, entry, sl, tp, spread, atr,
@@ -2125,6 +2139,7 @@ void DemoScalperOnTick()
 #ifdef MOLIDO_EXPERT_UI
    if(ExpertStopNew() || !ExpertAutoOn() || !ExpertInstanceMayTrade())
       return;
+   Expert248M5Tick();
 #endif
    if(!DemoAccountOk())
       return;

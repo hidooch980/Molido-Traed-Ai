@@ -3,7 +3,7 @@
 //| Upgrade of Molido_Master: same safety, auto-detect, real block.  |
 //+------------------------------------------------------------------+
 #property copyright   "MolidoTrade AI"
-#property version     "2.47"
+#property version     "2.48"
 #property description "Molido Expert – AI Trading Power. Demo only; real accounts blocked."
 #define MOLIDO_EXPERT_UI
 #define MOLIDO_EA_NAME          "Molido_Expert"
@@ -20,7 +20,7 @@
 #define MOLIDO_DEFAULT_REHEARSAL true
 #define MOLIDO_USE_FIBO         false
 #define MOLIDO_REAL_SUPPORTED   false
-#define MOLIDO_EA_VERSION       "2.47"
+#define MOLIDO_EA_VERSION       "2.48"
 //--- Expert 2.30 safety (demo). These only tighten shared Risk Brain caps.
 input group "Expert 2.30 safety"
 input double ExpertMetalRiskPct         = 0.15;  // XAU/XAG risk % (never above the 0.5% hard cap)
@@ -108,6 +108,12 @@ enum ENUM_EXPERT_REGIME_VOL
    REGIME_VOL_HALF  = 0,   // VOLATILE regime: scale risk down (ExpertRegimeVolFactor)
    REGIME_VOL_BLOCK = 1    // VOLATILE regime: block entries
   };
+input group "Expert 2.48 entry shaping (default off; backtest experiments)"
+input bool   ExpertMinStopEnable        = false; // minimum SL distance, widened with R:R kept, lot re-sized by risk
+input double ExpertMinStopAtrMult       = 1.0;   // min SL distance = this x M15 ATR(14)
+input bool   ExpertM5ConfirmEnable      = false; // enter only after an M5 bar closes in the trade direction
+input int    ExpertM5ConfirmBars        = 2;     // cancel if not confirmed within this many M5 bars
+input double ExpertTpRMult              = 0.0;   // 0 = off; else TP = this x R of the final SL distance
 input group "Expert 2.47 regime detection (default off; only blocks / reduces risk)"
 input bool   ExpertRegimeEnable         = false; // classify H1: TREND / RANGE / VOLATILE
 input ENUM_EXPERT_REGIME_VOL ExpertRegimeVolMode = REGIME_VOL_HALF;

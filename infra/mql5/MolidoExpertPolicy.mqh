@@ -25,6 +25,9 @@ double ExpertSafeModeFactor();
 bool   ExpertQualityAllow(const string symbol, const string side, string &why);
 bool   V2ConfirmationAllow(const string symbol, const string side, string &why);
 double Expert247RegimeFactor(const string symbol, const string side, string &why);
+bool   Expert248Levels(const string symbol, const string side, const double entry, double &sl, double &tp, string &why);
+bool   Expert248M5Gate(const string symbol, const string side, string &why);
+void   Expert248M5Tick();
 
 void ExpertSetLotsSymbol(const string symbol)
   {
