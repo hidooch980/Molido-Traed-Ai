@@ -152,7 +152,10 @@ void CoordUnlock()
 //--- still try the unsuffixed name for older readers.
 string MolidoCommonFileName(const string base)
   {
-   string tag = "_" + IntegerToString((long)AccountInfoInteger(ACCOUNT_LOGIN));
+   //--- 2.49: the Strategy Tester logs in with the demo's login, so it used to append to the
+   //--- live demo's scalper log and overwrite its heartbeat/account files. Tester files get
+   //--- their own "_tst_" tag; live names are unchanged.
+   string tag = ((bool)MQLInfoInteger(MQL_TESTER) ? "_tst_" : "_") + IntegerToString((long)AccountInfoInteger(ACCOUNT_LOGIN));
    int n = StringLen(base);
    int dot = -1;
    for(int i = n - 1; i >= 0; i--)
