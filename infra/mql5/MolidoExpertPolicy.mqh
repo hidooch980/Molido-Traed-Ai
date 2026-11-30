@@ -815,6 +815,15 @@ void ExpertManageExits()
       if(do_be && be_r > 0.0 && r_now >= be_r)
         {
          double be = open;
+         //--- 2.50: optional buffer so a breakeven stop covers spread / slippage (both inputs 0 = unchanged)
+         if(ExpertBeBufferPoints > 0 || ExpertBeBufferSpreadMult > 0.0)
+           {
+            double buf = (ExpertBeBufferPoints > 0 ? ExpertBeBufferPoints * point : 0.0);
+            if(ExpertBeBufferSpreadMult > 0.0)
+               buf += ExpertBeBufferSpreadMult * (ask - bid);
+            be = (is_buy ? open + buf : open - buf);
+            be = NormalizeDouble(be, digits);
+           }
          if(is_buy)
            {
             if(new_sl <= 0.0 || be > new_sl)
